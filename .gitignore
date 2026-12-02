@@ -23,10 +23,15 @@ app/RknnVision/signature/
 
 # third-party vendored trees (upstream sources, fetched separately)
 rknn_model_zoo/
-ohos-rknnrt-main/
 models/
 rknn_out/
 rknn_out_232/
+
+# ohos-rknnrt fork: source tracked, build outputs & closed-source blobs not
+!ohos-rknnrt-main/
+ohos-rknnrt-main/dist/
+ohos-rknnrt-main/runtime/rknn_runtime/librknnrt.so
+ohos-rknnrt-main/runtime/rknn_runtime/libstdc++.so.6
 
 # misc local artifacts
 *.pptx

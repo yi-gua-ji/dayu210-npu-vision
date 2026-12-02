@@ -1,0 +1,25 @@
+# Build outputs
+build/
+build-*/
+dist/
+out/
+*.o
+*.a
+*.so
+*.so.*
+*.tar.gz
+*.tar.xz
+
+# Third-party downloaded runtime binaries (NEVER commit proprietary or glibc blobs)
+runtime/
+third_party/
+assets/
+*.rknn
+*.deb
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+compile_commands.json
