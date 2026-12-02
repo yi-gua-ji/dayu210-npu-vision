@@ -19,9 +19,11 @@
 
 ```
 app/RknnVision/       HAP 应用（ArkTS 页面 + NAPI + vision_core 推理管线）
+ohos-rknnrt-main/     魔改的 ohos-rknnrt runtime fork（proxy/worker/daemon 架构）
+                      排除构建产物与闭源 librknnrt.so（构建时按 fetch_runtime.sh 获取）
 demo/                 最早的 C 单文件推理 demo（detect/seg/cls）
 scripts/              构建/签名/部署/PC 模拟器验证脚本
-docs/                 实战日志、参数速查、项目报告、方案
+docs/                 实战日志、参数速查、项目报告、方案、bench 工具源码
 rga_test/             RGA 硬件加速验证
 ```
 
