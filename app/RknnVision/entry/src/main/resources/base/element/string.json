@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "DAYU210 NPU vision demo module"
+    },
+    {
+      "name": "ability_desc",
+      "value": "Pick image, run detect/seg/cls on NPU"
+    },
+    {
+      "name": "app_name",
+      "value": "NPU视觉演示"
+    },
+    {
+      "name": "read_image_reason",
+      "value": "读取所选图片送入 NPU 推理"
+    },
+    {
+      "name": "camera_reason",
+      "value": "使用摄像头进行实时 NPU 视觉推理"
+    }
+  ]
+}
