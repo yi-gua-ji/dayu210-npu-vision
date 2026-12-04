@@ -14,6 +14,29 @@ PID_FILE="/data/local/tmp/rknn_bridge.pid"
 SOCK_MODE="0666"
 
 case "$ACTION" in
+  fg)
+    # foreground mode for init supervision: exec the worker directly
+    # (init kills the whole process group when the service exits,
+    #  so daemonizing from an init service gets the child killed too)
+    if [ -S "$SOCK_PATH" ] && [ -f "$PID_FILE" ] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null; then
+      echo "already running (pid=$(cat "$PID_FILE"))"
+      sleep infinity
+      exit 0
+    fi
+    rm -f "$SOCK_PATH" "$PID_FILE"
+    # init may start us before the data partition is mounted; wait for it
+    i=0
+    while [ ! -d /data/app/el2/100/base ] && [ $i -lt 120 ]; do
+      sleep 1
+      i=$((i + 1))
+    done
+    export LD_PRELOAD=$RUNTIME_DIR/librkioctl_shim.so
+    exec "$RUNTIME_DIR/ld-linux-aarch64.so.1" \
+      --library-path "$RUNTIME_DIR" \
+      "$RUNTIME_DIR/rknn_worker" \
+      --daemon "$SOCK_PATH" --socket-mode "$SOCK_MODE" \
+      --rknn-lib "$RUNTIME_DIR/librknnrt.so"
+    ;;
   start)
     if [ -f "$PID_FILE" ] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null; then
       echo "rknn_worker daemon already running (pid=$(cat "$PID_FILE"))"

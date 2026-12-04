@@ -35,7 +35,8 @@ struct CameraPage {
   private frameH: number = 0;
   private overlayW: number = 0;
   private overlayH: number = 0;
-  private started: boolean = false;
+  private cameraBooted: boolean = false;
+  private booting: boolean = false;
 
   private ctx(): common.UIAbilityContext {
     return getContext(this) as common.UIAbilityContext;
@@ -178,7 +179,7 @@ struct CameraPage {
         result = await rknn.runFrameAsync(h, this.mode, nv21, this.frameW, this.frameH);
       }
       this.drawOverlay(result.rects, result.points);
-      this.statusText = `${MODE_NAMES[this.mode]} ${result.elapsedMs.toFixed(0)}ms ${result.text}`;
+      this.statusText = `${MODE_NAMES[this.mode - 3]} ${result.elapsedMs.toFixed(0)}ms ${result.text}`;
     } catch (err) {
       const e = err as BusinessError;
       console.error(`inferFrame failed: ${e.code} ${e.message}`);
@@ -207,6 +208,7 @@ struct CameraPage {
   }
 
   private async stopCamera(): Promise<void> {
+    this.busy = false;
     try {
       if (this.receiver) {
         this.receiver.off('imageArrival');
@@ -232,11 +234,9 @@ struct CameraPage {
         .width('100%')
         .height('100%')
         .onLoad(() => {
-          const sid: string = this.xcompController.getXComponentSurfaceId();
-          if (!this.started) {
-            this.started = true;
-            this.boot(sid);
-          }
+          // fires on first mount AND when the surface is recreated after
+          // backgrounding — restart the camera whenever it fires
+          this.boot(this.xcompController.getXComponentSurfaceId());
         })
 
       Canvas(this.canvasCtx)
@@ -287,19 +287,27 @@ struct CameraPage {
   }
 
   private async boot(surfaceId: string): Promise<void> {
+    if (this.booting || this.cameraBooted || this.camMgr) {
+      return; /* already running or starting */
+    }
+    this.booting = true;
     if (!await this.requestPermission()) {
       this.statusText = '未获得相机权限';
+      this.booting = false;
       return;
     }
     if (!await this.ensureBridge()) {
+      this.booting = false;
       return;
     }
     try {
       await this.startCamera(surfaceId);
+      this.cameraBooted = true;
     } catch (err) {
       const e = err as BusinessError;
       this.statusText = `相机启动失败: ${e.message} (code=${e.code})`;
     }
+    this.booting = false;
   }
 
   aboutToDisappear(): void {
@@ -308,5 +316,13 @@ struct CameraPage {
 
   onPageHide(): void {
     this.stopCamera();
+    this.cameraBooted = false; /* allow restart on next onLoad/onPageShow */
+  }
+  onPageShow(): void {
+    /* return from background: XComponent.onLoad may not re-fire if the
+     * surface survived, so restart explicitly */
+    if (!this.cameraBooted && !this.camMgr) {
+      this.boot(this.xcompController.getXComponentSurfaceId());
+    }
   }
 }
