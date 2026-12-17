@@ -19,6 +19,7 @@
 #define VISION_MODE_CLS 2
 #define VISION_MODE_FACE 3   /* RetinaFace: detect + 5 landmarks (single ctx) */
 #define VISION_MODE_HAND 4   /* MediaPipe two-stage: palm det + 21 kpts (ctx + ctx2) */
+#define VISION_MODE_FIRE 5   /* 火焰检测: fire_p2.rknn (model-zoo mz 导出, 8 输出 P2 / 6 输出基线) */
 
 struct VisionResult {
     int rc = 0;                  // 0 ok, negative on failure

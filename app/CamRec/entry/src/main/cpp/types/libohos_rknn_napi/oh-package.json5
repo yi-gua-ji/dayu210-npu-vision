@@ -1,0 +1,6 @@
+{
+  "name": "libohos_rknn_napi.so",
+  "types": "./index.d.ts",
+  "version": "1.0.0",
+  "description": "RknnVision N-API binding: on-board detect/seg/cls with annotated JPEG output"
+}

@@ -1,0 +1,31 @@
+{
+  "version-name": "2.0.0",
+  "version-code": 2,
+  "uuid": "fe686e1b-3770-4824-a938-961b140a7c98",
+  "validity": {
+    "not-before": 1610519532,
+    "not-after": 2046432000
+  },
+  "type": "debug",
+  "bundle-info": {
+    "developer-id": "OpenHarmony",
+    "development-certificate-file": "app_debug_cert.cer",
+    "bundle-name": "com.runhe.rknnvision",
+    "apl": "normal",
+    "app-feature": "hos_normal_app"
+  },
+  "acls": {
+    "allowed-acls": []
+  },
+  "permissions": {
+    "restricted-permissions": []
+  },
+  "debug-info": {
+    "device-ids": [
+      "8DEB0D80A73B7A3735368A4FDAF73199D837CE0F964ECF266237F4027B6990E0",
+      "B23B6B4D2B327EAD46065A88B4D77EA68AEF55851E609E60E8D409ADC4908326"
+    ],
+    "device-id-type": "udid"
+  },
+  "issuer": "pki_internal"
+}

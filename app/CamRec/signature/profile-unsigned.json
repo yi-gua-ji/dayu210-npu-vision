@@ -1,0 +1,34 @@
+{
+    "version-name": "2.0.0",
+    "version-code": 2,
+    "uuid": "fe686e1b-3770-4824-a938-961b140a7c98",
+    "validity": {
+        "not-before": 1610519532,
+        "not-after": 2046432000
+    },
+    "type": "debug",
+    "bundle-info": {
+        "developer-id": "OpenHarmony",
+        "development-certificate": "-----BEGIN CERTIFICATE-----\nMIICSTCCAc+gAwIBAgIFAO2KaL0wCgYIKoZIzj0EAwIwYzELMAkGA1UEBhMCQ04x\nFDASBgNVBAoMC09wZW5IYXJtb255MRkwFwYDVQQLDBBPcGVuSGFybW9ueSBUZWFt\nMSMwIQYDVQQDDBpPcGVuSGFybW9ueSBBcHBsaWNhdGlvbiBDQTAeFw0yNjEyMDkw\nMzQyNDlaFw0yOTEyMDgwMzQyNDlaMGgxKDAmBgNVBAMMH09wZW5IYXJtb255IEFw\ncGxpY2F0aW9uIFJlbGVhc2UxGTAXBgNVBAsMEE9wZW5IYXJtb255IFRlYW0xFDAS\nBgNVBAoMC09wZW5IYXJtb255MQswCQYDVQQGEwJDTjBZMBMGByqGSM49AgEGCCqG\nSM49AwEHA0IABNtg4JBClbl92Rgc3jm/RfcAdrHXaM8F0QOiwVEhnV5ebE5jNIYn\nAx+weFRT3QTyUjRNdhmc2aAzWyi+5t5CoBOjazBpMB0GA1UdDgQWBBT7ca7oZXEQ\nULCXcHGai7vaDVFYGjAJBgNVHRMEAjAAMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUE\nDDAKBggrBgEFBQcDAzAYBgwrBgEEAY9bAoJ4AQMECDAGAgEBCgEAMAoGCCqGSM49\nBAMCA2gAMGUCMQDqUWwGcqCXO5YlE4OA93ziIvE8WMZykRuEuSZhaR086LukA8H6\nfL238ii63CM8YwYCMD4wAcIMEAjjENcSxrY2Qv+3u5LjtA9ARv7uc4e1J1fx7yHS\nXKzZc+zVjhCMKHkmyQ==\n-----END CERTIFICATE-----\n",
+        "bundle-name": "com.runhe.camrec",
+        "apl": "normal",
+        "app-feature": "hos_normal_app"
+    },
+    "acls": {
+        "allowed-acls": [
+            "ohos.permission.READ_IMAGEVIDEO"
+        ]
+    },
+    "permissions": {
+        "restricted-permissions": [
+            "ohos.permission.READ_IMAGEVIDEO"
+        ]
+    },
+    "debug-info": {
+        "device-ids": [
+            "0A07FBF5DFFD8490B03BD692C24183137E46058601EA3036E7D0FEA900C1861E"
+        ],
+        "device-id-type": "udid"
+    },
+    "issuer": "pki_internal"
+}

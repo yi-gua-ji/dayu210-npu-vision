@@ -1,0 +1,4770 @@
+{
+  "runtimeOS": "OpenHarmony",
+  "sdkInfo": "true:18:5.1.0.107:Release",
+  "fileList": {
+    "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.ability.ability.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.ability.errorCode.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.ability.featureAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.ability.particleAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.abilityAccessCtrl.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Ability.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.AbilityConstant.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.AbilityLifecycleCallback.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.abilityManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.AbilityStage.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.ActionExtensionAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.ApplicationStateChangeCallback.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.appManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.appRecovery.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.autoFillManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.ChildProcess.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.childProcessManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.ChildProcessArgs.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.ChildProcessOptions.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.common.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Configuration.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.ConfigurationConstant.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.contextConstant.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.dataUriUtils.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.dialogRequest.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.EnvironmentCallback.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.errorManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.ExtensionAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.insightIntent.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.InsightIntentContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.InsightIntentExecutor.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.OpenLinkOptions.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.ShareExtensionAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.StartOptions.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIExtensionAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIExtensionContentSession.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.wantConstant.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.wantAgent.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.application.uriPermissionManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.bundleManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.defaultAppManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.launcherBundleManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.overlay.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.continuation.continuationManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.continueManager.d.ts",
+        "/opt/ohos510/18/ets/api/@system.package.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.privacyManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.EmbeddedUIExtensionAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.appstartup.StartupConfig.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.appstartup.StartupConfigEntry.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.appstartup.StartupListener.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.appstartup.StartupTask.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.app.appstartup.startupManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.sendableContextManager.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.ability.screenLockFileManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.AtomicServiceOptions.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.EmbeddableUIAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.PhotoEditorExtensionAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.application.d.ts"
+      ],
+      "parent": [
+        "/mnt/d/rbq/RunHe/app/CamRec/entry/src/main/ets/entryability/EntryAbility.ets",
+        "/mnt/d/rbq/RunHe/app/CamRec/entry/src/main/ets/pages/Index.ets"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.animator.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.atomicservice.AtomicServiceNavigation.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.atomicservice.AtomicServiceSearch.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ArcButton.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.Chip.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.atomicservice.NavPushPathHelper.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ChipGroup.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ComposeListItem.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ComposeTitleBar.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.Counter.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.Dialog.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.DialogV2.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.EditableTitleBar.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ExceptionPrompt.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.Filter.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.FormMenu.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.GridObjectSortComponent.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.Popup.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ProgressButton.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ProgressButtonV2.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.SegmentButton.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.SelectionMenu.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.SelectTitleBar.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.SplitLayout.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.SubHeader.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.SwipeRefresher.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.TabTitleBar.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ToolBar.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ToolBarV2.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.TreeView.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.atomicservice.InterstitialDialogAction.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.componentSnapshot.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.componentUtils.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.dragController.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.drawableDescriptor.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.inspector.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.node.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.observer.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.StateManagement.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.shape.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.curves.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.atomicservice.AtomicServiceWeb.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.display.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.font.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.matrix4.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.measure.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.mediaquery.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.PiPWindow.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.pluginComponent.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.prompt.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.promptAction.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.router.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.screenshot.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.window.d.ts",
+        "/opt/ohos510/18/ets/api/@system.app.d.ts",
+        "/opt/ohos510/18/ets/api/@system.configuration.d.ts",
+        "/opt/ohos510/18/ets/api/@system.mediaquery.d.ts",
+        "/opt/ohos510/18/ets/api/@system.prompt.d.ts",
+        "/opt/ohos510/18/ets/api/@system.router.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.ArcList.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.ArcAlphabetIndexer.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.ArcScrollBar.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.theme.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.FoldSplitContainer.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.uiExtension.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.FullScreenLaunchComponent.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.atomicservice.AtomicServiceTabs.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.Prefetcher.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.DownloadFileButton.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.MultiNavigation.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ArcSlider.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.ArcSwiper.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.SubHeaderV2.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.SegmentButtonV2.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.atomicservice.HalfScreenLaunchComponent.d.ets"
+      ],
+      "parent": [
+        "/mnt/d/rbq/RunHe/app/CamRec/entry/src/main/ets/entryability/EntryAbility.ets"
+      ],
+      "error": false
+    },
+    "/mnt/d/rbq/RunHe/app/CamRec/entry/src/main/ets/entryability/EntryAbility.ets": {
+      "mtimeMs": 1796090482220.4004,
+      "children": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "parent": [],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.ability.ability.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/ability/dataAbilityHelper.d.ts",
+        "/opt/ohos510/18/ets/api/ability/dataAbilityHelper.d.ts",
+        "/opt/ohos510/18/ets/api/ability/dataAbilityOperation.d.ts",
+        "/opt/ohos510/18/ets/api/ability/dataAbilityResult.d.ts",
+        "/opt/ohos510/18/ets/api/ability/abilityResult.d.ts",
+        "/opt/ohos510/18/ets/api/ability/connectOptions.d.ts",
+        "/opt/ohos510/18/ets/api/ability/startAbilityParameter.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.ability.errorCode.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.ability.featureAbility.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts",
+        "/opt/ohos510/18/ets/api/ability/startAbilityParameter.d.ts",
+        "/opt/ohos510/18/ets/api/ability/abilityResult.d.ts",
+        "/opt/ohos510/18/ets/api/app/appVersionInfo.d.ts",
+        "/opt/ohos510/18/ets/api/app/context.d.ts",
+        "/opt/ohos510/18/ets/api/ability/dataAbilityHelper.d.ts",
+        "/opt/ohos510/18/ets/api/ability/connectOptions.d.ts",
+        "/opt/ohos510/18/ets/api/app/processInfo.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.window.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/ability/dataAbilityOperation.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.ability.particleAbility.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/ability/startAbilityParameter.d.ts",
+        "/opt/ohos510/18/ets/api/ability/dataAbilityHelper.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationRequest.d.ts",
+        "/opt/ohos510/18/ets/api/ability/connectOptions.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.abilityAccessCtrl.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/permissions.d.ts",
+        "/opt/ohos510/18/ets/api/application/Context.d.ts",
+        "/opt/ohos510/18/ets/api/security/PermissionRequestResult.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.Ability.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.AbilityConstant.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Configuration.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.ExtensionAbility.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.AbilityConstant.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Ability.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.EnvironmentCallback.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.AbilityStage.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIExtensionAbility.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.AbilityLifecycleCallback.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.window.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/application/ApplicationContext.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.abilityManager.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.AbilityStage.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.AbilityConstant.d.ts",
+        "/opt/ohos510/18/ets/api/application/AbilityStageContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Configuration.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.ActionExtensionAbility.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIExtensionAbility.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.ApplicationStateChangeCallback.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/application/ApplicationContext.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.appManager.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/application/ApplicationStateObserver.d.ts",
+        "/opt/ohos510/18/ets/api/application/ProcessInformation.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/application/ProcessInformation.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.appRecovery.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.autoFillManager.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.ChildProcess.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.ChildProcessArgs.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.childProcessManager.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.ChildProcessArgs.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.ChildProcessOptions.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.ChildProcessArgs.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.ChildProcess.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.childProcessManager.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.ChildProcessOptions.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.childProcessManager.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.common.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/AbilityStageContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/ApplicationContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/BaseContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/Context.d.ts",
+        "/opt/ohos510/18/ets/api/application/ExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/FormExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/EventHub.d.ts",
+        "/opt/ohos510/18/ets/api/ability/dataAbilityHelper.d.ts",
+        "/opt/ohos510/18/ets/api/ability/abilityResult.d.ts",
+        "/opt/ohos510/18/ets/api/application/AbilityStartCallback.d.ts",
+        "/opt/ohos510/18/ets/api/ability/connectOptions.d.ts",
+        "/opt/ohos510/18/ets/api/application/VpnExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/EmbeddableUIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/PhotoEditorExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIServiceProxy.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIServiceExtensionConnectCallback.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.sendableContextManager.d.ets"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.Configuration.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.ConfigurationConstant.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Ability.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.EnvironmentCallback.d.ts",
+        "/opt/ohos510/18/ets/api/application/ExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/AbilityStageContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.AbilityStage.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.ConfigurationConstant.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.window.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/ApplicationContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Configuration.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIExtensionContext.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.contextConstant.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/application/Context.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.StartOptions.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.StateManagement.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.dataUriUtils.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.dialogRequest.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.EnvironmentCallback.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.AbilityConstant.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Configuration.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/application/ApplicationContext.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.errorManager.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/application/ErrorObserver.d.ts",
+        "/opt/ohos510/18/ets/api/application/LoopObserver.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.ExtensionAbility.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Ability.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIExtensionAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.PhotoEditorExtensionAbility.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.insightIntent.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.InsightIntentExecutor.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.InsightIntentContext.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.InsightIntentExecutor.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.InsightIntentExecutor.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.window.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.insightIntent.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.InsightIntentContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIExtensionContentSession.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.OpenLinkOptions.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIExtensionContext.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.ShareExtensionAbility.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIExtensionAbility.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.StartOptions.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.contextConstant.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.bundleManager.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.AtomicServiceOptions.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIExtensionContext.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.UIAbility.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Ability.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.AbilityConstant.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.rpc.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.window.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.AbilityLifecycleCallback.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.EmbeddableUIAbility.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.UIExtensionAbility.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.AbilityConstant.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.ExtensionAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIExtensionContentSession.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.ActionExtensionAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.ShareExtensionAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.EmbeddedUIExtensionAbility.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.UIExtensionContentSession.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/ability/abilityResult.d.ts",
+        "/opt/ohos510/18/ets/api/application/AbilityStartCallback.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.uiExtension.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIExtensionAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.InsightIntentExecutor.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.PhotoEditorExtensionAbility.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.ability.featureAbility.d.ts",
+        "/opt/ohos510/18/ets/api/ability/startAbilityParameter.d.ts",
+        "/opt/ohos510/18/ets/api/ability/abilityResult.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.bundleManager.d.ts",
+        "/opt/ohos510/18/ets/api/application/ApplicationContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.dialogRequest.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.data.unifiedDataChannel.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.ability.particleAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.wantAgent.d.ts",
+        "/opt/ohos510/18/ets/api/wantAgent/wantAgentInfo.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.wantAgent.d.ts",
+        "/opt/ohos510/18/ets/api/wantAgent/triggerInfo.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.AbilityStage.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIExtensionAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.appRecovery.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.InsightIntentContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.PhotoEditorExtensionAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.FormMenu.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.pluginComponent.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.account.appAccount.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.pasteboard.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/embedded_component.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.wantConstant.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.wantAgent.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts",
+        "/opt/ohos510/18/ets/api/wantAgent/wantAgentInfo.d.ts",
+        "/opt/ohos510/18/ets/api/wantAgent/triggerInfo.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/wantAgent/wantAgentInfo.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.application.uriPermissionManager.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.bundle.bundleManager.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/ApplicationInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/Metadata.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/ElementName.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/AbilityInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/BundleInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/HapModuleInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/ExtensionAbilityInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/Skill.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.window.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/AbilityInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/ApplicationInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/BundleInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/HapModuleInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/ExtensionAbilityInfo.d.ts",
+        "/opt/ohos510/18/ets/api/application/ProcessInformation.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.StartOptions.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.bundle.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/bundle/applicationInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundle/abilityInfo.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts",
+        "/opt/ohos510/18/ets/api/bundle/bundleInfo.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/app/context.d.ts",
+        "/opt/ohos510/18/ets/api/bundle/abilityInfo.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.bundle.defaultAppManager.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.bundle.launcherBundleManager.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/bundleManager/LauncherAbilityInfo.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.bundle.overlay.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/OverlayModuleInfo.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.continuation.continuationManager.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/continuation/continuationResult.d.ts",
+        "/opt/ohos510/18/ets/api/continuation/continuationExtraParams.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/continuation/continuationExtraParams.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.continueManager.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@system.package.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.privacyManager.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/permissions.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.EmbeddedUIExtensionAbility.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIExtensionAbility.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.appstartup.StartupConfig.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.appstartup.StartupListener.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.appstartup.StartupConfigEntry.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.appstartup.startupManager.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.appstartup.StartupConfigEntry.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.appstartup.StartupConfig.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.appstartup.StartupListener.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.appstartup.StartupConfig.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.appstartup.StartupTask.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/application/AbilityStageContext.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.appstartup.startupManager.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.appstartup.StartupConfig.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.sendableContextManager.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.common.d.ts",
+        "/opt/ohos510/18/ets/api/application/SendableContext.d.ets"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.ability.screenLockFileManager.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.AtomicServiceOptions.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.StartOptions.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.FullScreenLaunchComponent.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.atomicservice.HalfScreenLaunchComponent.d.ets"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.EmbeddableUIAbility.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIAbility.d.ts",
+        "/opt/ohos510/18/ets/api/application/EmbeddableUIAbilityContext.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.PhotoEditorExtensionAbility.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.ExtensionAbility.d.ts",
+        "/opt/ohos510/18/ets/api/application/PhotoEditorExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIExtensionContentSession.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.application.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/application/ApplicationContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/Context.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/ability/dataAbilityHelper.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/data/rdb/resultSet.d.ts",
+        "/opt/ohos510/18/ets/api/ability/dataAbilityOperation.d.ts",
+        "/opt/ohos510/18/ets/api/ability/dataAbilityResult.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.data.dataAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.data.rdb.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.ability.ability.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.ability.featureAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.common.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.ability.particleAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.settings.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/ability/dataAbilityOperation.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.ability.featureAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.data.dataAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.data.rdb.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.ability.ability.d.ts",
+        "/opt/ohos510/18/ets/api/ability/dataAbilityHelper.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/ability/dataAbilityResult.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.ability.ability.d.ts",
+        "/opt/ohos510/18/ets/api/ability/dataAbilityHelper.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/ability/abilityResult.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.ability.ability.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.ability.featureAbility.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/AbilityStartCallback.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.common.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/PhotoEditorExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIExtensionContentSession.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/ability/connectOptions.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/bundleManager/ElementName.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.rpc.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.ability.ability.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.ability.featureAbility.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.common.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.ability.particleAbility.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/ability/startAbilityParameter.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.ability.ability.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.ability.featureAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.ability.particleAbility.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.base.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/ability/dataAbilityHelper.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.ability.featureAbility.d.ts",
+        "/opt/ohos510/18/ets/api/app/context.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.resourceManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.rpc.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.window.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.mediaquery.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.observer.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.bundleManager.d.ts",
+        "/opt/ohos510/18/ets/api/application/Context.d.ts",
+        "/opt/ohos510/18/ets/api/application/ApplicationContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.appManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.promptAction.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.router.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.componentSnapshot.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.dragController.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.data.unifiedDataChannel.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimodalInput.pointer.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.data.rdb.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.ability.particleAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.notification.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.notificationManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.wantAgent.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.wantAgent.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.abilityAccessCtrl.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIExtensionContentSession.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.uiExtension.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.childProcessManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.errorManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.InsightIntentContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.defaultAppManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.overlay.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.continuation.continuationManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.continueManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.appstartup.StartupListener.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.atomicservice.AtomicServiceNavigation.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.FormMenu.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.atomicservice.AtomicServiceWeb.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.display.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.PiPWindow.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.pluginComponent.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.prompt.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.FoldSplitContainer.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.FullScreenLaunchComponent.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.MultiNavigation.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.atomicservice.HalfScreenLaunchComponent.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.camera.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.photoAccessHelper.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.media.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.audio.d.ts",
+        "/opt/ohos510/18/ets/api/multimedia/soundPool.d.ts",
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.account.appAccount.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.account.distributedAccount.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.account.osAccount.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.pasteboard.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.power.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.print.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.request.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.runningLock.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.screenLock.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.settings.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.systemDateTime.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.systemTime.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.thermal.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.usbManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.wallpaper.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.zlib.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.commonEventManager.d.ts",
+        "/opt/ohos510/18/ets/api/commonEvent/commonEventSubscriber.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.events.emitter.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.resourceschedule.systemload.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.cloudSync.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.fs.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.util.stream.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.hash.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.picker.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.securityLabel.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.statvfs.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.storageStatistics.d.ts",
+        "/opt/ohos510/18/ets/api/graphics3d/SceneResources.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/embedded_component.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/nav_destination.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/navigation.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/pattern_lock.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.web.webview.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.security.cert.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.security.cryptoFramework.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/data/rdb/resultSet.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/ability/dataAbilityHelper.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.data.rdb.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.data.dataAbility.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.data.rdb.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/ability/dataAbilityHelper.d.ts",
+        "/opt/ohos510/18/ets/api/ability/dataAbilityOperation.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.data.rdb.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/data/rdb/resultSet.d.ts",
+        "/opt/ohos510/18/ets/api/application/BaseContext.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/ability/dataAbilityHelper.d.ts",
+        "/opt/ohos510/18/ets/api/ability/dataAbilityOperation.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.data.dataAbility.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/app/appVersionInfo.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.ability.featureAbility.d.ts",
+        "/opt/ohos510/18/ets/api/app/context.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/app/context.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/bundle/applicationInfo.d.ts",
+        "/opt/ohos510/18/ets/api/app/processInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundle/elementName.d.ts",
+        "/opt/ohos510/18/ets/api/application/BaseContext.d.ts",
+        "/opt/ohos510/18/ets/api/bundle/hapModuleInfo.d.ts",
+        "/opt/ohos510/18/ets/api/app/appVersionInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundle/abilityInfo.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.ability.featureAbility.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/app/processInfo.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.ability.featureAbility.d.ts",
+        "/opt/ohos510/18/ets/api/app/context.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.window.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/application/BaseContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.ConfigurationConstant.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.bundleManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.node.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.ability.featureAbility.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.AbilityLifecycleCallback.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.uiExtension.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.InsightIntentExecutor.d.ts",
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.FoldSplitContainer.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.file.picker.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/folder_stack.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/navigation.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/bundle/applicationInfo.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/bundle/moduleInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundle/customizeData.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/app/context.d.ts",
+        "/opt/ohos510/18/ets/api/bundle/abilityInfo.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.d.ts",
+        "/opt/ohos510/18/ets/api/bundle/bundleInfo.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/bundle/elementName.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/app/context.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/application/BaseContext.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/app/context.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.window.d.ts",
+        "/opt/ohos510/18/ets/api/application/Context.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.common.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.data.rdb.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.PiPWindow.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.camera.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.request.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/bundle/hapModuleInfo.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/bundle/abilityInfo.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/app/context.d.ts",
+        "/opt/ohos510/18/ets/api/bundle/bundleInfo.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/bundle/abilityInfo.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/bundle/applicationInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundle/customizeData.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/app/context.d.ts",
+        "/opt/ohos510/18/ets/api/bundle/hapModuleInfo.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.d.ts",
+        "/opt/ohos510/18/ets/api/bundle/bundleInfo.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/bundle/moduleInfo.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/bundle/applicationInfo.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/bundle/customizeData.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/bundle/applicationInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundle/abilityInfo.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.graphics.colorSpaceManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.resourceManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.rpc.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.bundle.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.drawableDescriptor.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.window.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.StartOptions.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.graphics.drawing.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.componentSnapshot.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.data.unifiedDataChannel.d.ts",
+        "/opt/ohos510/18/ets/api/application/PhotoEditorExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimodalInput.pointer.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationRequest.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationContent.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.screenshot.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.camera.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.photoAccessHelper.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.media.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.pasteboard.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.wallpaper.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/common.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.web.webview.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/bundle/bundleInfo.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/bundle/abilityInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundle/applicationInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundle/hapModuleInfo.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.bundle.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.graphics.colorSpaceManager.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.display.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.camera.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.resourceManager.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/global/rawFileDescriptor.d.ts",
+        "/opt/ohos510/18/ets/api/global/resource.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.drawableDescriptor.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts",
+        "/opt/ohos510/18/ets/api/application/Context.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.rpc.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts",
+        "/opt/ohos510/18/ets/api/ability/connectOptions.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.account.appAccount.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/global/rawFileDescriptor.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.resourceManager.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/global/resource.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.resourceManager.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/ApplicationInfo.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/Graphics.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.graphics.drawing.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationContent.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/units.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.drawableDescriptor.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.resourceManager.d.ts",
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/image.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/bundleManager/ElementName.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/ability/connectOptions.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.bundleManager.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/LauncherAbilityInfo.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.font.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.mediaquery.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.inspector.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.observer.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.promptAction.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.router.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.componentUtils.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.node.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.animator.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.animator.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.measure.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.componentSnapshot.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.dragController.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.common.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimodalInput.pointer.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.window.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/BuilderNode.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/FrameNode.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/ComponentContent.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/NodeController.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/XComponentNode.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.autoFillManager.d.ts",
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.atomicservice.InterstitialDialogAction.d.ets",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/common.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.node.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/arkui/BuilderNode.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/BuilderNode.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/NodeController.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/FrameNode.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/FrameNode.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/Graphics.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/Graphics.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/RenderNode.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/XComponentNode.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/Content.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/ComponentContent.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/NodeContent.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.window.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts",
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ArcButton.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ProgressButtonV2.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ToolBar.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ToolBarV2.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.SegmentButtonV2.d.ets",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/content_slot.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/node_container.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.font.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts",
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.mediaquery.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts",
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.inspector.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts",
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.observer.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts",
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/common.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.promptAction.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts",
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/action_sheet.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/alert_dialog.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/common.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.router.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts",
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.componentUtils.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts",
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.animator.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts",
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.measure.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts",
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.componentSnapshot.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts",
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.dragController.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.data.unifiedDataChannel.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts",
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.multimodalInput.pointer.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/common.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/bundleManager/AbilityInfo.d.ts",
+        "/opt/ohos510/18/ets/api/ability/abilityResult.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/ability/connectOptions.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/HapModuleInfo.d.ts",
+        "/opt/ohos510/18/ets/api/application/Context.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.StartOptions.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.OpenLinkOptions.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Configuration.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.dialogRequest.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.AbilityConstant.d.ts",
+        "/opt/ohos510/18/ets/api/application/AbilityStartCallback.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.window.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.AtomicServiceOptions.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.ConfigurationConstant.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIServiceProxy.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIServiceExtensionConnectCallback.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.observer.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.common.d.ts",
+        "/opt/ohos510/18/ets/api/application/EmbeddableUIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.notificationManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.appRecovery.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/bundleManager/AbilityInfo.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/bundleManager/ApplicationInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/Metadata.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.bundleManager.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/Skill.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.bundleManager.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/HapModuleInfo.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/bundleManager/HapModuleInfo.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/bundleManager/AbilityInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/ExtensionAbilityInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/Metadata.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.bundleManager.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.bundleManager.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/BundleInfo.d.ts",
+        "/opt/ohos510/18/ets/api/application/ExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/AbilityStageContext.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/application/Context.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/bundleManager/ApplicationInfo.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.resourceManager.d.ts",
+        "/opt/ohos510/18/ets/api/application/BaseContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/EventHub.d.ts",
+        "/opt/ohos510/18/ets/api/application/ApplicationContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.contextConstant.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/ApplicationContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.common.d.ts",
+        "/opt/ohos510/18/ets/api/application/ExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/AbilityStageContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.abilityAccessCtrl.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.application.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.photoAccessHelper.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.cameraPicker.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.print.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.settings.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.picker.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/common.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/application/AbilityStartCallback.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/ability/abilityResult.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.common.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIExtensionContentSession.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/application/UIServiceProxy.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.common.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIExtensionContext.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/application/UIServiceExtensionConnectCallback.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.common.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIExtensionContext.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/bundleManager/ApplicationInfo.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/bundleManager/Metadata.d.ts",
+        "/opt/ohos510/18/ets/api/global/resource.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.bundleManager.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/bundleManager/AbilityInfo.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.bundleManager.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/BundleInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/ExtensionAbilityInfo.d.ts",
+        "/opt/ohos510/18/ets/api/application/Context.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/LauncherAbilityInfo.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/bundleManager/Metadata.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/bundleManager/AbilityInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/ApplicationInfo.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.bundleManager.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/HapModuleInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/ExtensionAbilityInfo.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/bundleManager/Skill.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/bundleManager/AbilityInfo.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.bundleManager.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/ExtensionAbilityInfo.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/bundleManager/BundleInfo.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/bundleManager/ApplicationInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/HapModuleInfo.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.bundleManager.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.bundle.bundleManager.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/bundleManager/ExtensionAbilityInfo.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/bundleManager/ApplicationInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/Metadata.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.bundleManager.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/Skill.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.bundle.bundleManager.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/HapModuleInfo.d.ts",
+        "/opt/ohos510/18/ets/api/application/ExtensionContext.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/application/EventHub.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/application/Context.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.common.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/application/ApplicationContext.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/application/Context.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.AbilityLifecycleCallback.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.EnvironmentCallback.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.ApplicationStateChangeCallback.d.ts",
+        "/opt/ohos510/18/ets/api/application/ProcessInformation.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.ConfigurationConstant.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/application/Context.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.common.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.application.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/application/ProcessInformation.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.appManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.bundle.bundleManager.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/application/ApplicationContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.appManager.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/application/ApplicationStateObserver.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/application/AppStateData.d.ts",
+        "/opt/ohos510/18/ets/api/application/AbilityStateData.d.ts",
+        "/opt/ohos510/18/ets/api/application/ProcessData.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.appManager.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/application/AppStateData.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/application/ApplicationStateObserver.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/application/AbilityStateData.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/application/ApplicationStateObserver.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/application/ProcessData.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/application/ApplicationStateObserver.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/BuilderNode.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/FrameNode.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/Graphics.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.node.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/ComponentContent.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/XComponentNode.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/NodeController.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/FrameNode.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/Graphics.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.node.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.PiPWindow.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/FrameNode.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/RenderNode.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/Graphics.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/Graphics.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/ComponentContent.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.node.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/BuilderNode.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/NodeController.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/XComponentNode.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/NodeContent.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.PiPWindow.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/canvas.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/Graphics.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.graphics.drawing.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.graphics.common2D.d.ts",
+        "/opt/ohos510/18/ets/api/global/resource.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.node.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/BuilderNode.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/FrameNode.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/RenderNode.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/NodeController.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/common.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/particle.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/units.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/RenderNode.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/arkui/Graphics.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.node.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/FrameNode.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/XComponentNode.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/BuilderNode.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/FrameNode.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.node.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/Content.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.node.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/ComponentContent.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/NodeContent.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/ComponentContent.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/arkui/BuilderNode.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/Content.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.node.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/FrameNode.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/common.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/NodeContent.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/arkui/Content.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/FrameNode.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.node.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.graphics.drawing.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.graphics.common2D.d.ts",
+        "/opt/ohos510/18/ets/api/global/resource.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/arkui/Graphics.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/canvas.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/image.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.graphics.text.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.graphics.common2D.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/arkui/Graphics.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.graphics.drawing.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.graphics.text.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.data.unifiedDataChannel.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.dragController.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.pasteboard.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/common.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/application/UIExtensionContext.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/ability/abilityResult.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/ability/connectOptions.d.ts",
+        "/opt/ohos510/18/ets/api/application/ExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.StartOptions.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.AtomicServiceOptions.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.OpenLinkOptions.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.ConfigurationConstant.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIServiceProxy.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIServiceExtensionConnectCallback.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.common.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIExtensionAbility.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/application/AbilityStageContext.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/bundleManager/HapModuleInfo.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Configuration.d.ts",
+        "/opt/ohos510/18/ets/api/application/Context.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.common.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.AbilityStage.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.appstartup.StartupTask.d.ets"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/application/ExtensionContext.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/bundleManager/HapModuleInfo.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Configuration.d.ts",
+        "/opt/ohos510/18/ets/api/application/Context.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/ExtensionAbilityInfo.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.common.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/FormExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/VpnExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/application/PhotoEditorExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.BackupExtensionContext.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/application/FormExtensionContext.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/application/ExtensionContext.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.common.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/application/VpnExtensionContext.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/application/ExtensionContext.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.common.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/application/EmbeddableUIAbilityContext.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.common.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.EmbeddableUIAbility.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/application/PhotoEditorExtensionContext.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/application/ExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/ability/abilityResult.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.common.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.PhotoEditorExtensionAbility.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/notification/notificationRequest.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.notification.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.notificationManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.wantAgent.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationContent.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationActionButton.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationTemplate.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationFlags.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.ability.particleAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.notification.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.notificationManager.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.notification.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationRequest.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationSlot.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/notification/notificationRequest.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationSlot.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationContent.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.notificationManager.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/notification/NotificationCommonDef.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationActionButton.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationContent.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationContent.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationContent.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationContent.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationContent.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationContent.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationContent.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationContent.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationContent.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationContent.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationRequest.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationRequest.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationSlot.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationTemplate.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationUserInput.d.ts",
+        "/opt/ohos510/18/ets/api/application/UIAbilityContext.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/notification/notificationRequest.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationSlot.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationContent.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.wantAgent.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts",
+        "/opt/ohos510/18/ets/api/wantAgent/wantAgentInfo.d.ts",
+        "/opt/ohos510/18/ets/api/wantAgent/triggerInfo.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/notification/notificationRequest.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationActionButton.d.ts",
+        "/opt/ohos510/18/ets/api/wantAgent/wantAgentInfo.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/notification/notificationContent.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.notification.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts",
+        "/opt/ohos510/18/ets/api/global/resource.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.notificationManager.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/notification/notificationRequest.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.notificationManager.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/notification/notificationActionButton.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/notification/notificationUserInput.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.wantAgent.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/notification/notificationRequest.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.notificationManager.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/notification/notificationTemplate.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/notification/notificationRequest.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.notificationManager.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/notification/notificationFlags.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/notification/notificationRequest.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/notification/notificationSlot.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.notification.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.notificationManager.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.notification.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.notificationManager.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/notification/NotificationCommonDef.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.notificationManager.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/notification/notificationUserInput.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.notificationManager.d.ts",
+        "/opt/ohos510/18/ets/api/notification/notificationActionButton.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/wantAgent/wantAgentInfo.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.wantAgent.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.wantAgent.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.wantAgent.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.wantAgent.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/wantAgent/triggerInfo.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.wantAgent.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.wantAgent.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/permissions.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.abilityAccessCtrl.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.privacyManager.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/security/PermissionRequestResult.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.abilityAccessCtrl.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.uiExtension.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.window.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.UIExtensionContentSession.d.ts",
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/application/ErrorObserver.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.errorManager.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/application/LoopObserver.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.errorManager.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/bundleManager/LauncherAbilityInfo.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/bundleManager/ApplicationInfo.d.ts",
+        "/opt/ohos510/18/ets/api/bundleManager/ElementName.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.bundle.launcherBundleManager.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/bundleManager/OverlayModuleInfo.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.bundle.overlay.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/continuation/continuationResult.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.continuation.continuationManager.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/continuation/continuationExtraParams.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.continuation.continuationManager.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.continuation.continuationManager.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/application/SendableContext.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/arkts/@arkts.lang.d.ets"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.sendableContextManager.d.ets"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/arkts/@arkts.lang.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/application/SendableContext.d.ets"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.atomicservice.AtomicServiceNavigation.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.atomicservice.AtomicServiceSearch.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.SubHeader.d.ets"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ArcButton.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.node.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.Chip.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ChipGroup.d.ets"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.atomicservice.NavPushPathHelper.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ChipGroup.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.Chip.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ComposeListItem.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ComposeTitleBar.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.Counter.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.Dialog.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.theme.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.DialogV2.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.EditableTitleBar.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ExceptionPrompt.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.Filter.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.FormMenu.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.form.formBindingData.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.GridObjectSortComponent.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.Popup.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ProgressButton.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ProgressButtonV2.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.node.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.node.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.SegmentButton.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.SelectionMenu.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.SelectTitleBar.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.SplitLayout.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.SubHeader.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.atomicservice.AtomicServiceSearch.d.ets"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.SwipeRefresher.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.TabTitleBar.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ToolBar.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.node.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ToolBarV2.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.node.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.TreeView.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.atomicservice.InterstitialDialogAction.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.StateManagement.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.contextConstant.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.shape.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/common.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.curves.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.atomicservice.AtomicServiceWeb.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.display.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.graphics.colorSpaceManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.graphics.hdrCapability.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.FoldSplitContainer.d.ets"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.matrix4.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/image.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.PiPWindow.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/application/BaseContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/NodeController.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/FrameNode.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.pluginComponent.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.prompt.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.screenshot.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@system.app.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@system.configuration.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@system.mediaquery.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@system.prompt.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@system.router.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.ArcList.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.ArcAlphabetIndexer.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.ArcScrollBar.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.theme.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.Dialog.d.ets",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/common.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/with_theme.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.FoldSplitContainer.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.display.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.window.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.FullScreenLaunchComponent.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.AtomicServiceOptions.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.atomicservice.AtomicServiceTabs.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/arkui/CommonModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/AlphabetIndexerModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/BlankModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/ButtonModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/CalendarPickerModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/CheckboxModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/CheckboxGroupModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/ColumnModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/ColumnSplitModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/CounterModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/DataPanelModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/DatePickerModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/DividerModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/GaugeModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/GridModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/GridColModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/GridItemModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/GridRowModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/HyperlinkModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/ImageAnimatorModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/ImageModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/SymbolGlyphModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/ImageSpanModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/LineModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/ListModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/ListItemModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/ListItemGroupModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/LoadingProgressModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/MarqueeModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/MenuModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/MenuItemModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/NavDestinationModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/NavigationModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/NavigatorModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/NavRouterModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/PanelModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/PathModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/PatternLockModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/PolygonModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/PolylineModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/ProgressModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/QRCodeModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/RadioModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/RatingModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/RectModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/RefreshModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/RichEditorModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/RowModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/RowSplitModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/ScrollModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/SearchModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/SelectModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/ShapeModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/SideBarContainerModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/SliderModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/SpanModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/StackModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/StepperItemModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/SwiperModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/TabsModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/TextAreaModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/TextModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/TextClockModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/TextInputModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/TextPickerModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/TextTimerModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/TimePickerModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/ToggleModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/VideoModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/WaterFlowModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/AttributeUpdater.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/ContainerSpanModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/SymbolSpanModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/ParticleModifier.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.SubHeader.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.Chip.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ChipGroup.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ToolBar.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ToolBarV2.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.SubHeaderV2.d.ets",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.SegmentButtonV2.d.ets"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.Prefetcher.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.DownloadFileButton.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.MultiNavigation.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.ArcSlider.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.ArcSwiper.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.SubHeaderV2.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.SegmentButtonV2.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.node.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.node.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.atomicservice.HalfScreenLaunchComponent.d.ets": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.AtomicServiceOptions.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.ArkUI.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/CommonModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/tabs.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/AlphabetIndexerModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/BlankModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/ButtonModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/CalendarPickerModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/CheckboxModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/CheckboxGroupModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/ColumnModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/ColumnSplitModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/CounterModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/DataPanelModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/DatePickerModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/DividerModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/GaugeModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/GridModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/GridColModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/GridItemModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/GridRowModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/HyperlinkModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/ImageAnimatorModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/ImageModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/common.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/SymbolGlyphModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts",
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/common.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/ImageSpanModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/LineModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/ListModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/ListItemModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/ListItemGroupModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/LoadingProgressModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/MarqueeModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/MenuModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/MenuItemModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/NavDestinationModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/NavigationModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/NavigatorModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/NavRouterModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/PanelModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/PathModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/PatternLockModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/PolygonModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/PolylineModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/ProgressModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/QRCodeModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/RadioModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/RatingModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/RectModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/RefreshModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/RichEditorModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/RowModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/RowSplitModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/ScrollModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/SearchModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/SelectModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/ShapeModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/SideBarContainerModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/SliderModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/SpanModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/StackModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/StepperItemModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/SwiperModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/TabsModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/TextAreaModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/TextModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/TextClockModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/TextInputModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/TextPickerModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/TextTimerModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/TimePickerModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/ToggleModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/VideoModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/WaterFlowModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/AttributeUpdater.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/ContainerSpanModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/SymbolSpanModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/arkui/ParticleModifier.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.modifier.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.form.formBindingData.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.advanced.FormMenu.d.ets"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.graphics.hdrCapability.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.display.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/kits/@kit.CameraKit.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.camera.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.cameraPicker.d.ts"
+      ],
+      "parent": [
+        "/mnt/d/rbq/RunHe/app/CamRec/entry/src/main/ets/pages/Index.ets"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/kits/@kit.MediaKit.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.media.d.ts"
+      ],
+      "parent": [
+        "/mnt/d/rbq/RunHe/app/CamRec/entry/src/main/ets/pages/Index.ets"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.account.appAccount.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.customization.customConfig.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.account.distributedAccount.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.account.osAccount.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.PrintExtensionAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.batteryInfo.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.deviceAttest.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.deviceInfo.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.pasteboard.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.power.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.print.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.request.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.request.cacheDownload.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.runningLock.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.screenLock.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.settings.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.systemDateTime.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.systemTime.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.thermal.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.usb.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.usbManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.wallpaper.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.zlib.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.commonEventManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.events.emitter.d.ts",
+        "/opt/ohos510/18/ets/api/@system.battery.d.ts",
+        "/opt/ohos510/18/ets/api/@system.brightness.d.ts",
+        "/opt/ohos510/18/ets/api/@system.device.d.ts",
+        "/opt/ohos510/18/ets/api/@system.request.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.resourceschedule.systemload.d.ts"
+      ],
+      "parent": [
+        "/mnt/d/rbq/RunHe/app/CamRec/entry/src/main/ets/pages/Index.ets"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/kits/@kit.CoreFileKit.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.application.BackupExtensionAbility.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.BackupExtensionContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.cloudSync.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.cloudSyncManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.environment.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.fileAccess.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.fileuri.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.fs.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.hash.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.picker.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.securityLabel.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.statvfs.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.storageStatistics.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.keyManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.fileshare.d.ts"
+      ],
+      "parent": [
+        "/mnt/d/rbq/RunHe/app/CamRec/entry/src/main/ets/pages/Index.ets"
+      ],
+      "error": false
+    },
+    "/mnt/d/rbq/RunHe/app/CamRec/entry/src/main/ets/pages/Index.ets": {
+      "mtimeMs": 1796787617864.9895,
+      "children": [
+        "/opt/ohos510/18/ets/kits/@kit.CameraKit.d.ts",
+        "/opt/ohos510/18/ets/kits/@kit.MediaKit.d.ts",
+        "/opt/ohos510/18/ets/kits/@kit.AbilityKit.d.ts",
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts",
+        "/opt/ohos510/18/ets/kits/@kit.CoreFileKit.d.ts"
+      ],
+      "parent": [],
+      "error": true,
+      "errorCodes": [
+        28007
+      ]
+    },
+    "/opt/ohos510/18/ets/api/@ohos.multimedia.camera.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/application/BaseContext.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.graphics.colorSpaceManager.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.photoAccessHelper.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.CameraKit.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.cameraPicker.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.multimedia.cameraPicker.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/application/Context.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.camera.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.CameraKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.file.photoAccessHelper.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/application/Context.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.data.dataSharePredicates.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.camera.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.media.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.data.dataSharePredicates.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.data.ValuesBucket.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.file.photoAccessHelper.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.data.ValuesBucket.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.data.dataSharePredicates.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.multimedia.media.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.audio.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.photoAccessHelper.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts",
+        "/opt/ohos510/18/ets/api/multimedia/soundPool.d.ts",
+        "/opt/ohos510/18/ets/api/multimedia/soundPool.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.drm.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.MediaKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.multimedia.audio.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.media.d.ts",
+        "/opt/ohos510/18/ets/api/multimedia/soundPool.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/multimedia/soundPool.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.audio.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.media.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.multimedia.drm.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.media.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.account.appAccount.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.rpc.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.customization.customConfig.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.account.distributedAccount.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.account.osAccount.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.account.osAccount.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.account.distributedAccount.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.app.ability.PrintExtensionAbility.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.application.Want.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.batteryInfo.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.deviceAttest.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.deviceInfo.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.pasteboard.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.data.unifiedDataChannel.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.power.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.print.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/application/Context.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.web.webview.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.request.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/application/BaseContext.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.request.cacheDownload.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.runningLock.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.screenLock.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.settings.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/ability/dataAbilityHelper.d.ts",
+        "/opt/ohos510/18/ets/api/application/Context.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.systemDateTime.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.systemTime.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.thermal.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.usb.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.usbManager.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.wallpaper.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.zlib.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.commonEventManager.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/commonEvent/commonEventData.d.ts",
+        "/opt/ohos510/18/ets/api/commonEvent/commonEventSubscriber.d.ts",
+        "/opt/ohos510/18/ets/api/commonEvent/commonEventSubscribeInfo.d.ts",
+        "/opt/ohos510/18/ets/api/commonEvent/commonEventPublishData.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.events.emitter.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.util.stream.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@system.battery.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@system.brightness.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@system.device.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@system.request.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.resourceschedule.systemload.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.BasicServicesKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.application.Want.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.PrintExtensionAbility.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/commonEvent/commonEventData.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.commonEventManager.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/commonEvent/commonEventSubscriber.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/commonEvent/commonEventSubscribeInfo.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.commonEventManager.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/commonEvent/commonEventSubscribeInfo.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.commonEventManager.d.ts",
+        "/opt/ohos510/18/ets/api/commonEvent/commonEventSubscriber.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/commonEvent/commonEventPublishData.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.commonEventManager.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.application.BackupExtensionAbility.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.file.BackupExtensionContext.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.CoreFileKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.file.BackupExtensionContext.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/application/ExtensionContext.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.CoreFileKit.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.application.BackupExtensionAbility.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.file.cloudSync.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.CoreFileKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.file.cloudSyncManager.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.CoreFileKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.file.environment.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.CoreFileKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.file.fileAccess.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.CoreFileKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.file.fileuri.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.uri.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.CoreFileKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.file.fs.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.util.stream.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.CoreFileKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.file.hash.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.util.stream.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.CoreFileKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.file.picker.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/application/Context.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.window.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.CoreFileKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.file.securityLabel.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.CoreFileKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.file.statvfs.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.CoreFileKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.file.storageStatistics.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.CoreFileKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.file.keyManager.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.CoreFileKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.fileshare.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/kits/@kit.CoreFileKit.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.uri.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.file.fileuri.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.util.stream.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.events.emitter.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.file.fs.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.file.hash.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/action_sheet.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.promptAction.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.promptAction.d.ts"
+      ],
+      "parent": [],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/alert_dialog.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.promptAction.d.ts"
+      ],
+      "parent": [],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/canvas.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.graphics.drawing.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/FrameNode.d.ts"
+      ],
+      "parent": [],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.data.uniformTypeDescriptor.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/common.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.multimodalInput.intentionCode.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/common.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.graphics.uiEffect.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/common.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/common.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/application/Context.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimodalInput.pointer.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.data.unifiedDataChannel.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.data.unifiedDataChannel.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.data.uniformTypeDescriptor.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.data.unifiedDataChannel.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimodalInput.intentionCode.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/ImageModifier.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/SymbolGlyphModifier.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.shape.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.shape.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.shape.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.shape.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.observer.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.observer.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.observer.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.UIContext.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/Graphics.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.graphics.uiEffect.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.graphics.uiEffect.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/ComponentContent.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.arkui.theme.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.promptAction.d.ts"
+      ],
+      "parent": [],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.graphics.scene.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/graphics3d/ScenePostProcessSettings.d.ts",
+        "/opt/ohos510/18/ets/api/graphics3d/SceneTypes.d.ts",
+        "/opt/ohos510/18/ets/api/graphics3d/SceneResources.d.ts",
+        "/opt/ohos510/18/ets/api/graphics3d/SceneNodes.d.ts",
+        "/opt/ohos510/18/ets/api/graphics3d/Scene.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/component3d.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/component3d.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.graphics.scene.d.ts"
+      ],
+      "parent": [],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/graphics3d/ScenePostProcessSettings.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.graphics.scene.d.ts",
+        "/opt/ohos510/18/ets/api/graphics3d/SceneNodes.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/graphics3d/SceneTypes.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.graphics.scene.d.ts",
+        "/opt/ohos510/18/ets/api/graphics3d/SceneResources.d.ts",
+        "/opt/ohos510/18/ets/api/graphics3d/SceneNodes.d.ts",
+        "/opt/ohos510/18/ets/api/graphics3d/Scene.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/graphics3d/SceneResources.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/graphics3d/SceneTypes.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.graphics.scene.d.ts",
+        "/opt/ohos510/18/ets/api/graphics3d/SceneNodes.d.ts",
+        "/opt/ohos510/18/ets/api/graphics3d/Scene.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/graphics3d/SceneNodes.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/graphics3d/SceneResources.d.ts",
+        "/opt/ohos510/18/ets/api/graphics3d/SceneTypes.d.ts",
+        "/opt/ohos510/18/ets/api/graphics3d/ScenePostProcessSettings.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.graphics.scene.d.ts",
+        "/opt/ohos510/18/ets/api/graphics3d/Scene.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/graphics3d/Scene.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/graphics3d/SceneResources.d.ts",
+        "/opt/ohos510/18/ets/api/graphics3d/SceneNodes.d.ts",
+        "/opt/ohos510/18/ets/api/graphics3d/SceneTypes.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.graphics.scene.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/content_slot.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.node.d.ts"
+      ],
+      "parent": [],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/embedded_component.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.app.ability.Want.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/folder_stack.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.window.d.ts"
+      ],
+      "parent": [],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/image.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.drawableDescriptor.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.graphics.drawing.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.graphics.drawing.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.matrix4.d.ts"
+      ],
+      "parent": [],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/nav_destination.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/navigation.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.window.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/node_container.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.node.d.ts"
+      ],
+      "parent": [],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/particle.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/arkui/Graphics.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/Graphics.d.ts"
+      ],
+      "parent": [],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/pattern_lock.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/tabs.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/arkui/CommonModifier.d.ts"
+      ],
+      "parent": [],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.graphics.text.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.graphics.drawing.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.graphics.common2D.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/text_common.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/text_common.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.graphics.text.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.graphics.text.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.graphics.text.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.graphics.text.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.graphics.text.d.ts"
+      ],
+      "parent": [],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.intl.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/time_picker.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/time_picker.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.intl.d.ts"
+      ],
+      "parent": [],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/with_theme.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.arkui.theme.d.ts"
+      ],
+      "parent": [],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/units.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/global/resource.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/Graphics.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/Graphics.d.ts",
+        "/opt/ohos510/18/ets/api/arkui/Graphics.d.ts"
+      ],
+      "parent": [],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.web.webview.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.security.cert.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.multimedia.image.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.print.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.web.netErrorList.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/web.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/build-tools/ets-loader/declarations/web.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.web.webview.d.ts"
+      ],
+      "parent": [],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.security.cert.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts",
+        "/opt/ohos510/18/ets/api/@ohos.security.cryptoFramework.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.web.webview.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.web.netErrorList.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.web.webview.d.ts"
+      ],
+      "error": false
+    },
+    "/opt/ohos510/18/ets/api/@ohos.security.cryptoFramework.d.ts": {
+      "mtimeMs": 978278400000,
+      "children": [
+        "/opt/ohos510/18/ets/api/@ohos.base.d.ts"
+      ],
+      "parent": [
+        "/opt/ohos510/18/ets/api/@ohos.security.cert.d.ts"
+      ],
+      "error": false
+    }
+  }
+}

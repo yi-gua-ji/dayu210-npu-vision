@@ -1,0 +1,8 @@
+# ninja log v6
+28	1101	1796781973721711200	CMakeFiles/ohos_rknn_napi.dir/app_napi.cpp.o	1e3307cd53677bf6
+33	1380	1796781973727707900	CMakeFiles/ohos_rknn_napi.dir/vision_core.cpp.o	d8ebe89fe6a3af4d
+1383	1835	1796781975077900000	/mnt/d/rbq/RunHe/app/CamRec/entry/build/default/intermediates/cmake/default/obj/arm64-v8a/libohos_rknn_napi.so	f23144f4ab352422
+57	752	1796782040259923000	/mnt/d/rbq/RunHe/app/CamRec/entry/build/default/intermediates/cmake/default/obj/arm64-v8a/libohos_rknn_napi.so	f23144f4ab352422
+59	808	1796782157519500900	/mnt/d/rbq/RunHe/app/CamRec/entry/build/default/intermediates/cmake/default/obj/arm64-v8a/libohos_rknn_napi.so	f23144f4ab352422
+53	767	1796782338714771100	/mnt/d/rbq/RunHe/app/CamRec/entry/build/default/intermediates/cmake/default/obj/arm64-v8a/libohos_rknn_napi.so	f23144f4ab352422
+72	894	1796787646364050300	/mnt/d/rbq/RunHe/app/CamRec/entry/build/default/intermediates/cmake/default/obj/arm64-v8a/libohos_rknn_napi.so	f23144f4ab352422

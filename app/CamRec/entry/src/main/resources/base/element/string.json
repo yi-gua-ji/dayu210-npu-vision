@@ -1,0 +1,20 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "CamRec video recorder module"
+    },
+    {
+      "name": "ability_desc",
+      "value": "Record MP4 video from the onboard camera"
+    },
+    {
+      "name": "app_name",
+      "value": "CamRec"
+    },
+    {
+      "name": "camera_reason",
+      "value": "Record video with the onboard camera"
+    }
+  ]
+}

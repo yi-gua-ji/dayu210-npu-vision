@@ -11,9 +11,9 @@ import { fileIo as fs } from '@kit.CoreFileKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import rknn from 'libohos_rknn_napi.so';
 
-const MODEL_FILES: string[] = ['yolov8n.rknn', 'yolov8s-seg.rknn', 'mobilenetv2.rknn', 'RetinaFace.rknn', 'hand_detector_fp16.rknn'];
+const MODEL_FILES: string[] = ['yolov8n.rknn', 'yolov8s-seg.rknn', 'mobilenetv2.rknn', 'RetinaFace.rknn', 'hand_detector_fp16.rknn', 'fire_p2.rknn'];
 const HAND_LMK_FILE: string = 'hand_landmarks_fp16.rknn';
-const MODE_NAMES: string[] = ['目标检测', '图像分割', '分类识别', '人脸检测', '手部关键点'];
+const MODE_NAMES: string[] = ['目标检测', '图像分割', '分类识别', '人脸检测', '手部关键点', '火焰检测'];
 
 @Entry
 @Component

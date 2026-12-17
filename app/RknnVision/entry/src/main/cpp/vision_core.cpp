@@ -374,6 +374,31 @@ static void jpeg_write_cb(void* ctx, void* data, int len) {
     m->buf->insert(m->buf->end(), p, p + len);
 }
 
+/* 火焰模式域适配: 灰世界白平衡 + gamma 1.4 压暗（板端 sensor 对火过曝发白，
+ * PC 实验证明检出率 34% -> 59%） */
+static void fire_domain_adapt(unsigned char* img, int W, int H) {
+    size_t n = (size_t)W * H;
+    double sumB = 0, sumG = 0, sumR = 0;
+    for (size_t i = 0; i < n; i++) { sumB += img[i * 3]; sumG += img[i * 3 + 1]; sumR += img[i * 3 + 2]; }
+    double m = (sumB + sumG + sumR) / 3;
+    const double kB = m / (sumB + 1e-6), kG = m / (sumG + 1e-6), kR = m / (sumR + 1e-6);
+    static unsigned char lut[256];
+    static bool lut_init = false;
+    if (!lut_init) {
+        for (int i = 0; i < 256; i++) {
+            double v = pow(i / 255.0, 1.4) * 255.0;
+            lut[i] = v < 0 ? 0 : v > 255 ? 255 : (unsigned char)v;
+        }
+        lut_init = true;
+    }
+    for (size_t i = 0; i < n; i++) {
+        double b = img[i * 3] * kB, g = img[i * 3 + 1] * kG, r = img[i * 3 + 2] * kR;
+        img[i * 3]     = lut[b < 0 ? 0 : b > 255 ? 255 : (int)b];
+        img[i * 3 + 1] = lut[g < 0 ? 0 : g > 255 ? 255 : (int)g];
+        img[i * 3 + 2] = lut[r < 0 ? 0 : r > 255 ? 255 : (int)r];
+    }
+}
+
 /* ---------- main pipeline (decoded RGB input) ---------- */
 static int run_pipeline(rknn_context ctx, const std::vector<rknn_tensor_attr>& in_attrs,
                         const std::vector<rknn_tensor_attr>& out_attrs, int mode,
@@ -383,6 +408,10 @@ static int run_pipeline(rknn_context ctx, const std::vector<rknn_tensor_attr>& i
     double t0 = now_ms();
     out->rects.clear();
     out->points.clear();
+
+    if (mode == VISION_MODE_FIRE) {
+        fire_domain_adapt(src, sw, sh);
+    }
 
     int isz;
     if (mode == VISION_MODE_CLS || mode == VISION_MODE_FACE || mode == VISION_MODE_HAND) {
@@ -606,6 +635,129 @@ static int run_pipeline(rknn_context ctx, const std::vector<rknn_tensor_attr>& i
             snprintf(line, sizeof(line), "Top%d: #%d %.4f %s", t + 1, best, bv, label);
             if (t == 0) out->text = line;
             else { out->text += "\n"; out->text += line; }
+        }
+    } else if (mode == VISION_MODE_FIRE) {
+        /* ---- 火焰检测（自训模型, model-zoo 风格导出）----
+         * 输出布局: 每检测分支 2 张量: box[1,64,H,W] (偶数下标) +
+         * cls[1,1,H,W] (奇数下标, 模型内已 sigmoid)。P2=4 分支(160/80/40/20),
+         * 基线=3 分支(80/40/20)。取全部分支最大 cls 作为置信度。 */
+        float best = 0; int best_idx = -1, bx = -1, by = -1;
+        for (int i = 1; i < n_out; i += 2) {
+            const rknn_tensor_attr& a = out_attrs[i];
+            if (a.n_dims < 4) continue;
+            int gh = a.dims[2], gw = a.dims[3];
+            const float* f = optrs[i];
+            for (int y = 0; y < gh; y++)
+                for (int x = 0; x < gw; x++) {
+                    float v = f[(size_t)y * gw + x];
+                    if (v > best) { best = v; best_idx = i; bx = x; by = y; }
+                }
+        }
+        if (best_idx < 0) {
+            out->text = "fire: no cls outputs";
+        } else {
+            const rknn_tensor_attr& ca = out_attrs[best_idx];
+            int gh = ca.dims[2], gw = ca.dims[3];
+            int stride = IMG_SIZE / gh;
+            /* DFL 解码取框（box 张量在前一个下标, [1,64,H,W]） */
+            float d[4] = {1.5f, 1.5f, 1.5f, 1.5f};
+            if (best_idx >= 1 && out_attrs[best_idx - 1].n_dims == 4 &&
+                out_attrs[best_idx - 1].dims[1] == 64) {
+                const rknn_tensor_attr& ba = out_attrs[best_idx - 1];
+                int bh = ba.dims[2], bw = ba.dims[3];
+                if (bh == gh && bw == gw) {
+                    const float* box_t = optrs[best_idx - 1];
+                    for (int g = 0; g < 4; g++) {
+                        float sm[16], acc = 0;
+                        for (int bin = 0; bin < 16; bin++)
+                            sm[bin] = box_t[((g * 16 + bin) * gh + by) * gw + bx];
+                        softmax16(sm, sm);
+                        acc = 0;
+                        for (int i2 = 0; i2 < 16; i2++) acc += sm[i2] * i2;
+                        d[g] = acc;
+                    }
+                }
+            }
+            float fx1 = (bx + 0.5f - d[0]) * stride;
+            float fy1 = (by + 0.5f - d[1]) * stride;
+            float fx2 = (bx + 0.5f + d[2]) * stride;
+            float fy2 = (by + 0.5f + d[3]) * stride;
+            float scale; int pad_x, pad_y;
+            get_letterbox_params(sw, sh, IMG_SIZE, &scale, &pad_x, &pad_y);
+            int px1 = (int)((fx1 - pad_x) / scale), py1 = (int)((fy1 - pad_y) / scale);
+            int px2 = (int)((fx2 - pad_x) / scale), py2 = (int)((fy2 - pad_y) / scale);
+            if (px1 < 0) px1 = 0; if (py1 < 0) py1 = 0;
+            if (px2 >= sw) px2 = sw - 1; if (py2 >= sh) py2 = sh - 1;
+            /* ---- A+B: 迟滞双阈值 + EMA 平滑 + 框保持(500ms) ----
+             * 实时模式: 新目标 conf>=0.15 建立跟踪; 已跟踪目标 conf>=0.08 即续命;
+             * 短时丢失(<=500ms)沿用 EMA 平滑框; 超时才判定跟丢。照片模式用原逻辑。 */
+            if (want_jpeg) {
+                if (best >= 0.15f) {
+                    draw_rect(src, sw, sh, px1, py1, px2, py2, 255, 60, 60, 3);
+                    out->rects.push_back((float)px1 / sw);
+                    out->rects.push_back((float)py1 / sh);
+                    out->rects.push_back((float)px2 / sw);
+                    out->rects.push_back((float)py2 / sh);
+                }
+                snprintf(line, sizeof(line), "conf=%.3f %s [%d,%d,%d,%d]",
+                         best, best >= 0.15f ? "FIRE" : "clear", px1, py1, px2, py2);
+                out->text = line;
+            } else {
+                static bool trk = false;
+                static float ema[4] = {0, 0, 0, 0};
+                static long last_seen = 0;
+                long now = now_ms();
+                float nx1 = (float)px1 / sw, ny1 = (float)py1 / sh;
+                float nx2 = (float)px2 / sw, ny2 = (float)py2 / sh;
+                bool draw = false;
+                bool fire_now = false;
+                if (best >= 0.15f) {
+                    if (!trk) {
+                        ema[0] = nx1; ema[1] = ny1; ema[2] = nx2; ema[3] = ny2;
+                        trk = true;
+                    } else {
+                        const float a = 0.4f;
+                        ema[0] += a * (nx1 - ema[0]);
+                        ema[1] += a * (ny1 - ema[1]);
+                        ema[2] += a * (nx2 - ema[2]);
+                        ema[3] += a * (ny2 - ema[3]);
+                    }
+                    last_seen = now;
+                    draw = true;
+                    fire_now = true;
+                } else if (trk && best >= 0.08f) {
+                    /* 弱检出: 续命不更新框(弱框位置噪声大) */
+                    last_seen = now;
+                    draw = true;
+                    fire_now = true;
+                } else if (trk && now - last_seen <= 500) {
+                    /* 保持: 沿用 EMA 框 */
+                    draw = true;
+                    fire_now = true;
+                } else if (trk) {
+                    trk = false;
+                }
+                if (trk && draw) {
+                    int hx1 = (int)(ema[0] * sw), hy1 = (int)(ema[1] * sh);
+                    int hx2 = (int)(ema[2] * sw), hy2 = (int)(ema[3] * sh);
+                    if (hx1 < 0) hx1 = 0; if (hy1 < 0) hy1 = 0;
+                    if (hx2 >= sw) hx2 = sw - 1; if (hy2 >= sh) hy2 = sh - 1;
+                    if (!fire_now) {
+                        draw_rect(src, sw, sh, hx1, hy1, hx2, hy2, 160, 160, 60, 2);
+                    } else {
+                        draw_rect(src, sw, sh, hx1, hy1, hx2, hy2, 255, 60, 60, 3);
+                    }
+                    out->rects.push_back((float)hx1 / sw);
+                    out->rects.push_back((float)hy1 / sh);
+                    out->rects.push_back((float)hx2 / sw);
+                    out->rects.push_back((float)hy2 / sh);
+                }
+                snprintf(line, sizeof(line), "conf=%.3f %s %s",
+                         best, fire_now ? "FIRE" : "clear",
+                         (trk && !fire_now) ? "(hold)" : "");
+                out->text = line;
+            }
+            OH_LOG_INFO(LOG_APP, "[FireVision] conf=%{public}.3f", best);
         }
     } else {
         Det dets[512];

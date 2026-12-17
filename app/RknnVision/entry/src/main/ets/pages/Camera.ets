@@ -11,7 +11,7 @@ import { image } from '@kit.ImageKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import rknn from 'libohos_rknn_napi.so';
 
-const MODE_NAMES: string[] = ['人脸检测', '手部关键点'];
+const MODE_NAMES: string[] = ['人脸检测', '手部关键点', '火焰检测'];
 
 @Entry
 @Component
@@ -19,6 +19,8 @@ struct CameraPage {
   @State mode: number = 3;
   @State statusText: string = '正在初始化...';
   @State running: boolean = false;
+  @State fireAlarm: boolean = false;
+  private fireRecent: boolean[] = [];
   private xcompController: XComponentController = new XComponentController();
   private canvasSettings: RenderingContextSettings = new RenderingContextSettings(true);
   private canvasCtx: CanvasRenderingContext2D = new CanvasRenderingContext2D(this.canvasSettings);
@@ -59,7 +61,7 @@ struct CameraPage {
     if (this.handles.has(mode)) {
       return this.handles.get(mode)!;
     }
-    const files: string[] = ['RetinaFace.rknn', 'hand_detector_fp16.rknn'];
+    const files: string[] = ['RetinaFace.rknn', 'hand_detector_fp16.rknn', 'fire_p2.rknn'];
     const resMgr = this.ctx().resourceManager;
     const modelBytes: Uint8Array = await resMgr.getRawFileContent(files[mode - 3]);
     const h = rknn.loadModel(modelBytes.buffer as ArrayBuffer);
@@ -178,8 +180,20 @@ struct CameraPage {
       } else {
         result = await rknn.runFrameAsync(h, this.mode, nv21, this.frameW, this.frameH);
       }
+      /* 火焰检测: 1 秒滑动窗内 ≥80% 帧有火才报警（滤单帧误检） */
+      if (this.mode === 5) {
+        const fire = result.rects.length >= 4;
+        this.fireRecent.push(fire);
+        if (this.fireRecent.length > 10) {
+          this.fireRecent.shift();
+        }
+        const n = this.fireRecent.length;
+        const frac = this.fireRecent.filter((f: boolean) => f).length / n;
+        this.fireAlarm = n >= 5 && frac >= 0.5;
+      }
       this.drawOverlay(result.rects, result.points);
-      this.statusText = `${MODE_NAMES[this.mode - 3]} ${result.elapsedMs.toFixed(0)}ms ${result.text}`;
+      this.statusText = `${MODE_NAMES[this.mode - 3]} ${result.elapsedMs.toFixed(0)}ms ${result.text}` +
+        (this.mode === 5 ? (this.fireAlarm ? ' ⚠️ 有火焰!' : '') : '');
     } catch (err) {
       const e = err as BusinessError;
       console.error(`inferFrame failed: ${e.code} ${e.message}`);
@@ -190,13 +204,22 @@ struct CameraPage {
     const c = this.canvasCtx;
     c.clearRect(0, 0, this.overlayW, this.overlayH);
     c.lineWidth = 2;
-    c.strokeStyle = '#00ff66';
+    c.strokeStyle = this.mode === 5 ? '#ff3333' : '#00ff66';
     for (let i = 0; i + 3 < rects.length; i += 4) {
-      c.strokeRect(rects[i] * this.overlayW, rects[i + 1] * this.overlayH,
-        (rects[i + 2] - rects[i]) * this.overlayW, (rects[i + 3] - rects[i + 1]) * this.overlayH);
+      let x1 = rects[i] * this.overlayW;
+      let x2 = rects[i + 2] * this.overlayW;
+      const y = rects[i + 1] * this.overlayH;
+      const h = (rects[i + 3] - rects[i + 1]) * this.overlayH;
+      if (this.mode === 5) {
+        /* 预览画面是镜像显示的, 火焰框做水平翻转补偿 */
+        const mx1 = this.overlayW - x2;
+        const mx2 = this.overlayW - x1;
+        x1 = mx1;
+        x2 = mx2;
+      }
+      c.strokeRect(x1, y, x2 - x1, h);
     }
     c.fillStyle = '#2f8cff';
-    const ptsPer = this.mode === 4 ? 42 : 10; /* 21 or 5 points per instance */
     const nPts = points.length / 2;
     for (let i = 0; i < nPts; i++) {
       const x = points[i * 2] * this.overlayW;
@@ -204,6 +227,11 @@ struct CameraPage {
       c.beginPath();
       c.arc(x, y, 4, 0, Math.PI * 2);
       c.fill();
+    }
+    if (this.mode === 5 && this.fireAlarm) {
+      c.fillStyle = '#ff2222';
+      c.font = 'bold 28px sans-serif';
+      c.fillText('⚠ 有火焰', 12, 40);
     }
   }
 

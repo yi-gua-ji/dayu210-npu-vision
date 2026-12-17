@@ -1,0 +1,3 @@
+/mnt/d/rbq/RunHe/app/CamRec/entry/.cxx/default/default/debug/arm64-v8a/CMakeFiles/ohos_rknn_napi.dir
+/mnt/d/rbq/RunHe/app/CamRec/entry/.cxx/default/default/debug/arm64-v8a/CMakeFiles/edit_cache.dir
+/mnt/d/rbq/RunHe/app/CamRec/entry/.cxx/default/default/debug/arm64-v8a/CMakeFiles/rebuild_cache.dir

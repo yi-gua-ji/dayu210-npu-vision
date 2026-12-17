@@ -1,0 +1,892 @@
+Ôr@Ÿªassertions¤code´customTransformCache¬dependencies¢id¤meta±moduleSideEffects¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies®transformFiles¨cacheAstÔrAÚC¬if (!("finalizeConstruction" in ViewPU.prototype)) {
+    Reflect.set(ViewPU.prototype, "finalizeConstruction", () => { });
+}
+/*
+ * CamRec: DAYU210 æ¿è½½å½•åƒç›¸æœºã€‚
+ * XComponent é¢„è§ˆ + Camera Kit NORMA_VIDEO ä¼šè¯ + AVRecorder å½• MP4ã€‚
+ * å¤§æŒ‰é’®å¼€/åœï¼Œæ–‡ä»¶å­˜åº”ç”¨æ²™ç®±ï¼Œå½•å®Œæ˜¾ç¤ºè·¯å¾„ä¾› hdc å–å›ã€‚
+ */
+import { camera } from '@kit.CameraKit';
+import { media } from '@kit.MediaKit';
+import { abilityAccessCtrl } from '@kit.AbilityKit';
+import { fileIo as fs } from '@kit.CoreFileKit';
+class Index extends ViewPU {
+    constructor(parent, params, __localStorage, elmtId = -1, paramsLambda = undefined, extraInfo) {
+        super(parent, __localStorage, elmtId, extraInfo);
+        if (typeof paramsLambda === "function") {
+            this.paramsGenerator_ = paramsLambda;
+        }
+        this.__statusText = new ObservedPropertySimplePU('æ­£åœ¨åˆå§‹åŒ–...', this, "statusText");
+        this.__recording = new ObservedPropertySimplePU(false, this, "recording");
+        this.__recSecs = new ObservedPropertySimplePU(0, this, "recSecs");
+        this.__lastFile = new ObservedPropertySimplePU('', this, "lastFile");
+        this.xcompController = new XComponentController();
+        this.camMgr = null;
+        this.camInput = null;
+        this.session = null;
+        this.previewOut = null;
+        this.videoOut = null;
+        this.avRecorder = null;
+        this.recFd = -1;
+        this.recPath = '';
+        this.recTimer = -1;
+        this.cameraBooted = false;
+        this.booting = false;
+        this.toggling = false;
+        this.setInitiallyProvidedValue(params);
+        this.finalizeConstruction();
+    }
+    setInitiallyProvidedValue(params) {
+        if (params.statusText !== undefined) {
+            this.statusText = params.statusText;
+        }
+        if (params.recording !== undefined) {
+            this.recording = params.recording;
+        }
+        if (params.recSecs !== undefined) {
+            this.recSecs = params.recSecs;
+        }
+        if (params.lastFile !== undefined) {
+            this.lastFile = params.lastFile;
+        }
+        if (params.xcompController !== undefined) {
+            this.xcompController = params.xcompController;
+        }
+        if (params.camMgr !== undefined) {
+            this.camMgr = params.camMgr;
+        }
+        if (params.camInput !== undefined) {
+            this.camInput = params.camInput;
+        }
+        if (params.session !== undefined) {
+            this.session = params.session;
+        }
+        if (params.previewOut !== undefined) {
+            this.previewOut = params.previewOut;
+        }
+        if (params.videoOut !== undefined) {
+            this.videoOut = params.videoOut;
+        }
+        if (params.avRecorder !== undefined) {
+            this.avRecorder = params.avRecorder;
+        }
+        if (params.recFd !== undefined) {
+            this.recFd = params.recFd;
+        }
+        if (params.recPath !== undefined) {
+            this.recPath = params.recPath;
+        }
+        if (params.recTimer !== undefined) {
+            this.recTimer = params.recTimer;
+        }
+        if (params.cameraBooted !== undefined) {
+            this.cameraBooted = params.cameraBooted;
+        }
+        if (params.booting !== undefined) {
+            this.booting = params.booting;
+        }
+        if (params.toggling !== undefined) {
+            this.toggling = params.toggling;
+        }
+    }
+    updateStateVars(params) {
+    }
+    purgeVariableDependenciesOnElmtId(rmElmtId) {
+        this.__statusText.purgeDependencyOnElmtId(rmElmtId);
+        this.__recording.purgeDependencyOnElmtId(rmElmtId);
+        this.__recSecs.purgeDependencyOnElmtId(rmElmtId);
+        this.__lastFile.purgeDependencyOnElmtId(rmElmtId);
+    }
+    aboutToBeDeleted() {
+        this.__statusText.aboutToBeDeleted();
+        this.__recording.aboutToBeDeleted();
+        this.__recSecs.aboutToBeDeleted();
+        this.__lastFile.aboutToBeDeleted();
+        SubscriberManager.Get().delete(this.id__());
+        this.aboutToBeDeletedInternal();
+    }
+    get statusText() {
+        return this.__statusText.get();
+    }
+    set statusText(newValue) {
+        this.__statusText.set(newValue);
+    }
+    get recording() {
+        return this.__recording.get();
+    }
+    set recording(newValue) {
+        this.__recording.set(newValue);
+    }
+    get recSecs() {
+        return this.__recSecs.get();
+    }
+    set recSecs(newValue) {
+        this.__recSecs.set(newValue);
+    }
+    get lastFile() {
+        return this.__lastFile.get();
+    }
+    set lastFile(newValue) {
+        this.__lastFile.set(newValue);
+    }
+    ctx() {
+        return getContext(this);
+    }
+    async requestPermission() {
+        try {
+            const atMgr = abilityAccessCtrl.createAtManager();
+            const res = await atMgr.requestPermissionsFromUser(this.ctx(), ['ohos.permission.CAMERA']);
+            return res.authResults.every((r) => r === 0);
+        }
+        catch (err) {
+            const e = err;
+            this.statusText = `æƒé™è¯·æ±‚å¤±è´¥: ${e.message}`;
+            return false;
+        }
+    }
+    pickBest(profiles, w, h) {
+        let best = null;
+        let diff = 1e9;
+        for (const p of profiles) {
+            const d = Math.abs(p.size.width - w) + Math.abs(p.size.height - h);
+            if (d < diff) {
+                diff = d;
+                best = p;
+            }
+        }
+        return best;
+    }
+    async boot(surfaceId) {
+        if (this.booting || this.cameraBooted || this.camMgr) {
+            return;
+        }
+        this.booting = true;
+        if (!await this.requestPermission()) {
+            this.statusText = 'æœªè·å¾—ç›¸æœºæƒé™';
+            this.booting = false;
+            return;
+        }
+        try {
+            this.camMgr = camera.getCameraManager(this.ctx());
+            const cams = this.camMgr.getSupportedCameras();
+            if (cams.length === 0) {
+                this.statusText = 'æœªæ‰¾åˆ°æ‘„åƒå¤´';
+                this.booting = false;
+                return;
+            }
+            const caps = this.camMgr.getSupportedOutputCapability(cams[0], camera.SceneMode.NORMAL_VIDEO);
+            const preview = this.pickBest(caps.previewProfiles, 1920, 1080);
+            if (!preview) {
+                this.statusText = 'æ— å¯ç”¨é¢„è§ˆæ¡£ä½';
+                this.booting = false;
+                return;
+            }
+            this.camInput = this.camMgr.createCameraInput(cams[0]);
+            await this.camInput.open();
+            this.previewOut = this.camMgr.createPreviewOutput(preview, surfaceId);
+            this.session = this.camMgr.createSession(camera.SceneMode.NORMAL_VIDEO);
+            const session = this.session;
+            session.beginConfig();
+            session.addInput(this.camInput);
+            session.addOutput(this.previewOut);
+            /* videoOutput åœ¨å¼€å§‹å½•åƒæ—¶æŒ‚è¿›ä¼šè¯ï¼ˆAVRecorder çš„ surfaceï¼‰ */
+            await session.commitConfig();
+            await session.start();
+            this.cameraBooted = true;
+            this.statusText = 'å°±ç»ªï¼Œç‚¹ä¸‹æ–¹æŒ‰é’®å¼€å§‹å½•åƒ';
+        }
+        catch (err) {
+            const e = err;
+            this.statusText = `ç›¸æœºå¯åŠ¨å¤±è´¥: ${e.message} (code=${e.code})`;
+        }
+        this.booting = false;
+    }
+    /* â€”â€” å½•åƒå¼€/åœ â€”â€” */
+    async startRecording() {
+        const camMgr = this.camMgr;
+        const session = this.session;
+        if (!camMgr || !session) {
+            return;
+        }
+        const step = (msg) => {
+            this.statusText = msg;
+            console.info(`[CamRec] ${msg}`);
+        };
+        try {
+            step('R1: enumerate cameras...');
+            const cams = camMgr.getSupportedCameras();
+            step('R2: query video profiles...');
+            const caps = camMgr.getSupportedOutputCapability(cams[0], camera.SceneMode.NORMAL_VIDEO);
+            const vprof = this.pickBest(caps.videoProfiles, 1920, 1080);
+            if (!vprof) {
+                step('FAIL: no video profile supported');
+                return;
+            }
+            step(`R3: profile ${vprof.size.width}x${vprof.size.height}`);
+            this.recPath = this.ctx().filesDir +
+                `/rec_${Date.now()}.mp4`;
+            const file = fs.openSync(this.recPath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE | fs.OpenMode.TRUNC);
+            this.recFd = file.fd;
+            step('R4: create AVRecorder...');
+            this.avRecorder = await media.createAVRecorder();
+            step('R5: prepare...');
+            const cfg = {
+                videoSourceType: media.VideoSourceType.VIDEO_SOURCE_TYPE_SURFACE_ES,
+                url: `fd://${this.recFd}`,
+                profile: {
+                    fileFormat: media.ContainerFormatType.CFT_MPEG_4,
+                    videoBitrate: 12000000,
+                    videoCodec: 'video/avc',
+                    videoFrameWidth: vprof.size.width,
+                    videoFrameHeight: vprof.size.height,
+                    videoFrameRate: 30,
+                },
+            };
+            await this.avRecorder.prepare(cfg);
+            step('R6: get input surface...');
+            const surfaceId = await this.avRecorder.getInputSurface();
+            step('R7: create video output...');
+            this.videoOut = camMgr.createVideoOutput(vprof, surfaceId);
+            step('R8: attach to session...');
+            session.beginConfig();
+            session.addOutput(this.videoOut);
+            await session.commitConfig();
+            step('R9: recorder start...');
+            await this.avRecorder.start();
+            this.recording = true;
+            this.recSecs = 0;
+            this.recTimer = setInterval(() => { this.recSecs += 1; }, 1000);
+            step(`RECORDING ${vprof.size.width}x${vprof.size.height}`);
+        }
+        catch (err) {
+            const e = err;
+            this.statusText = `FAIL: ${e.message} (code=${e.code})`;
+            console.error(`[CamRec] startRecording failed: ${e.code} ${e.message}`);
+            await this.cleanupRec();
+        }
+    }
+    async stopRecording() {
+        try {
+            this.statusText = 'æ”¶å°¾...';
+            if (this.recTimer >= 0) {
+                clearInterval(this.recTimer);
+                this.recTimer = -1;
+            }
+            if (this.avRecorder) {
+                await this.avRecorder.stop();
+                await this.avRecorder.release();
+                this.avRecorder = null;
+            }
+            const session = this.session;
+            if (session && this.videoOut) {
+                session.beginConfig();
+                session.removeOutput(this.videoOut);
+                await session.commitConfig();
+            }
+            if (this.videoOut) {
+                await this.videoOut.release();
+                this.videoOut = null;
+            }
+            if (this.recFd >= 0) {
+                fs.closeSync(this.recFd);
+                this.recFd = -1;
+            }
+            this.recording = false;
+            this.lastFile = this.recPath;
+            this.statusText = `å·²ä¿å­˜: ${this.recPath.split('/').pop()}`;
+        }
+        catch (err) {
+            const e = err;
+            this.statusText = `åœæ­¢å¤±è´¥: ${e.message} (code=${e.code})`;
+            this.recording = false;
+            await this.cleanupRec();
+        }
+    }
+    async cleanupRec() {
+        if (this.recTimer >= 0) {
+            clearInterval(this.recTimer);
+            this.recTimer = -1;
+        }
+        try {
+            if (this.avRecorder) {
+                await this.avRecorder.release();
+                this.avRecorder = null;
+            }
+            const session = this.session;
+            if (session && this.videoOut) {
+                session.beginConfig();
+                session.removeOutput(this.videoOut);
+                await session.commitConfig();
+            }
+            if (this.videoOut) {
+                await this.videoOut.release();
+                this.videoOut = null;
+            }
+            if (this.recFd >= 0) {
+                fs.closeSync(this.recFd);
+                this.recFd = -1;
+            }
+        }
+        catch (e) {
+            /* ignore */
+        }
+        this.recording = false;
+    }
+    async toggle() {
+        if (this.toggling) {
+            return;
+        }
+        this.toggling = true;
+        if (this.recording) {
+            await this.stopRecording();
+        }
+        else {
+            await this.startRecording();
+        }
+        this.toggling = false;
+    }
+    async stopCamera() {
+        if (this.recording) {
+            await this.stopRecording();
+        }
+        try {
+            if (this.session) {
+                await this.session.release();
+                this.session = null;
+            }
+            if (this.previewOut) {
+                await this.previewOut.release();
+                this.previewOut = null;
+            }
+            if (this.camInput) {
+                this.camInput.close();
+                this.camInput = null;
+            }
+            if (this.camMgr) {
+                this.camMgr = null;
+            }
+            this.cameraBooted = false;
+        }
+        catch (err) {
+            console.error('stopCamera failed');
+        }
+    }
+    initialRender() {
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Stack.create();
+            Stack.width('100%');
+            Stack.height('100%');
+            Stack.backgroundColor('#000000');
+        }, Stack);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            XComponent.create({ id: 'camrec_preview', type: XComponentType.SURFACE, controller: this.xcompController }, "com.runhe.camrec/entry");
+            XComponent.width('100%');
+            XComponent.height('100%');
+            XComponent.onLoad(() => {
+                this.boot(this.xcompController.getXComponentSurfaceId());
+            });
+        }, XComponent);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Column.create();
+            Column.justifyContent(FlexAlign.End);
+            Column.width('100%');
+            Column.height('100%');
+        }, Column);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Blank.create();
+        }, Blank);
+        Blank.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            /* å½•åˆ¶æ—¶é•¿ + çº¢ç‚¹ */
+            Row.create({ space: 10 });
+            /* å½•åˆ¶æ—¶é•¿ + çº¢ç‚¹ */
+            Row.padding(10);
+            /* å½•åˆ¶æ—¶é•¿ + çº¢ç‚¹ */
+            Row.backgroundColor('#66000000');
+            /* å½•åˆ¶æ—¶é•¿ + çº¢ç‚¹ */
+            Row.borderRadius(10);
+        }, Row);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Circle.create({ width: 18, height: 18 });
+            Circle.fill(this.recording ? (this.recSecs % 2 === 0 ? '#ff3b30' : '#88202010') : '#555555');
+        }, Circle);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Text.create(this.recording ? `${this.recSecs}s` : (this.lastFile ? this.statusText : this.statusText));
+            Text.fontSize(18);
+            Text.fontColor('#ffffff');
+        }, Text);
+        Text.pop();
+        /* å½•åˆ¶æ—¶é•¿ + çº¢ç‚¹ */
+        Row.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            /* å¤§æŒ‰é’® */
+            Button.createWithLabel(this.recording ? 'åœæ­¢å½•åƒ' : 'å¼€å§‹å½•åƒ');
+            /* å¤§æŒ‰é’® */
+            Button.width('80%');
+            /* å¤§æŒ‰é’® */
+            Button.height(96);
+            /* å¤§æŒ‰é’® */
+            Button.fontSize(30);
+            /* å¤§æŒ‰é’® */
+            Button.fontColor('#ffffff');
+            /* å¤§æŒ‰é’® */
+            Button.backgroundColor(this.recording ? '#e05555' : '#22c58b');
+            /* å¤§æŒ‰é’® */
+            Button.margin({ bottom: 40 });
+            /* å¤§æŒ‰é’® */
+            Button.onClick(() => {
+                this.toggle();
+            });
+        }, Button);
+        /* å¤§æŒ‰é’® */
+        Button.pop();
+        Column.pop();
+        Stack.pop();
+    }
+    aboutToDisappear() {
+        this.stopCamera();
+    }
+    onPageHide() {
+        this.stopCamera();
+    }
+    onPageShow() {
+        if (!this.cameraBooted && !this.camMgr) {
+            this.boot(this.xcompController.getXComponentSurfaceId());
+        }
+    }
+    rerender() {
+        this.updateDirtyElements();
+    }
+    static getEntryName() {
+        return "Index";
+    }
+}
+registerNamedRoute(() => new Index(undefined, {}), "", { bundleName: "com.runhe.camrec", moduleName: "entry", pagePath: "pages/Index", pageFullPath: "entry/src/main/ets/pages/Index", integratedHsp: "false", moduleType: "followWithHap" });
+//# sourceMappingURL=Index.js.mapÂ”Ù; hvigor_ignore__opt_ohos510_18_ets_kits_@kit.CameraKit.d.tsÙ: hvigor_ignore__opt_ohos510_18_ets_kits_@kit.MediaKit.d.tsÙ< hvigor_ignore__opt_ohos510_18_ets_kits_@kit.AbilityKit.d.tsÙ= hvigor_ignore__opt_ohos510_18_ets_kits_@kit.CoreFileKit.d.tsÙ>/mnt/d/rbq/RunHe/app/CamRec/entry/src/main/ets/pages/Index.etsÔrBšªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo°belongModulePath¬shouldEmitJs¥entryÃÂÙ!/mnt/d/rbq/RunHe/app/CamRec/entry»/mnt/d/rbq/RunHe/app/CamRec¥entry¥1.0.0Ô  Ù!/mnt/d/rbq/RunHe/app/CamRec/entryÃÃÚ)s/*
+ * CamRec: DAYU210 æ¿è½½å½•åƒç›¸æœºã€‚
+ * XComponent é¢„è§ˆ + Camera Kit NORMA_VIDEO ä¼šè¯ + AVRecorder å½• MP4ã€‚
+ * å¤§æŒ‰é’®å¼€/åœï¼Œæ–‡ä»¶å­˜åº”ç”¨æ²™ç®±ï¼Œå½•å®Œæ˜¾ç¤ºè·¯å¾„ä¾› hdc å–å›ã€‚
+ */
+import { camera } from '@kit.CameraKit';
+import { media } from '@kit.MediaKit';
+import { abilityAccessCtrl, common } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { fileIo as fs } from '@kit.CoreFileKit';
+
+@Entry
+@Component
+struct Index {
+  @State statusText: string = 'æ­£åœ¨åˆå§‹åŒ–...';
+  @State recording: boolean = false;
+  @State recSecs: number = 0;
+  @State lastFile: string = '';
+  private xcompController: XComponentController = new XComponentController();
+  private camMgr: camera.CameraManager | null = null;
+  private camInput: camera.CameraInput | null = null;
+  private session: camera.Session | null = null;
+  private previewOut: camera.PreviewOutput | null = null;
+  private videoOut: camera.VideoOutput | null = null;
+  private avRecorder: media.AVRecorder | null = null;
+  private recFd: number = -1;
+  private recPath: string = '';
+  private recTimer: number = -1;
+  private cameraBooted: boolean = false;
+  private booting: boolean = false;
+  private toggling: boolean = false;
+
+  private ctx(): common.UIAbilityContext {
+    return getContext(this) as common.UIAbilityContext;
+  }
+
+  private async requestPermission(): Promise<boolean> {
+    try {
+      const atMgr = abilityAccessCtrl.createAtManager();
+      const res = await atMgr.requestPermissionsFromUser(this.ctx(), ['ohos.permission.CAMERA']);
+      return res.authResults.every((r: number) => r === 0);
+    } catch (err) {
+      const e = err as BusinessError;
+      this.statusText = `æƒé™è¯·æ±‚å¤±è´¥: ${e.message}`;
+      return false;
+    }
+  }
+
+  private pickBest(profiles: Array<camera.Profile>, w: number, h: number): camera.Profile | null {
+    let best: camera.Profile | null = null;
+    let diff = 1e9;
+    for (const p of profiles) {
+      const d = Math.abs(p.size.width - w) + Math.abs(p.size.height - h);
+      if (d < diff) { diff = d; best = p; }
+    }
+    return best;
+  }
+
+  private async boot(surfaceId: string): Promise<void> {
+    if (this.booting || this.cameraBooted || this.camMgr) {
+      return;
+    }
+    this.booting = true;
+    if (!await this.requestPermission()) {
+      this.statusText = 'æœªè·å¾—ç›¸æœºæƒé™';
+      this.booting = false;
+      return;
+    }
+    try {
+      this.camMgr = camera.getCameraManager(this.ctx());
+      const cams: Array<camera.CameraDevice> = this.camMgr.getSupportedCameras();
+      if (cams.length === 0) {
+        this.statusText = 'æœªæ‰¾åˆ°æ‘„åƒå¤´';
+        this.booting = false;
+        return;
+      }
+      const caps: camera.CameraOutputCapability =
+        this.camMgr.getSupportedOutputCapability(cams[0], camera.SceneMode.NORMAL_VIDEO);
+      const preview = this.pickBest(caps.previewProfiles, 1920, 1080);
+      if (!preview) {
+        this.statusText = 'æ— å¯ç”¨é¢„è§ˆæ¡£ä½';
+        this.booting = false;
+        return;
+      }
+      this.camInput = this.camMgr.createCameraInput(cams[0]);
+      await this.camInput.open();
+      this.previewOut = this.camMgr.createPreviewOutput(preview, surfaceId);
+
+      this.session = this.camMgr.createSession<camera.Session>(camera.SceneMode.NORMAL_VIDEO);
+      const session = this.session;
+      session.beginConfig();
+      session.addInput(this.camInput);
+      session.addOutput(this.previewOut);
+      /* videoOutput åœ¨å¼€å§‹å½•åƒæ—¶æŒ‚è¿›ä¼šè¯ï¼ˆAVRecorder çš„ surfaceï¼‰ */
+      await session.commitConfig();
+      await session.start();
+      this.cameraBooted = true;
+      this.statusText = 'å°±ç»ªï¼Œç‚¹ä¸‹æ–¹æŒ‰é’®å¼€å§‹å½•åƒ';
+    } catch (err) {
+      const e = err as BusinessError;
+      this.statusText = `ç›¸æœºå¯åŠ¨å¤±è´¥: ${e.message} (code=${e.code})`;
+    }
+    this.booting = false;
+  }
+
+  /* â€”â€” å½•åƒå¼€/åœ â€”â€” */
+  private async startRecording(): Promise<void> {
+    const camMgr = this.camMgr;
+    const session = this.session;
+    if (!camMgr || !session) {
+      return;
+    }
+    const step = (msg: string): void => {
+      this.statusText = msg;
+      console.info(`[CamRec] ${msg}`);
+    };
+    try {
+      step('R1: enumerate cameras...');
+      const cams: Array<camera.CameraDevice> = camMgr.getSupportedCameras();
+      step('R2: query video profiles...');
+      const caps: camera.CameraOutputCapability =
+        camMgr.getSupportedOutputCapability(cams[0], camera.SceneMode.NORMAL_VIDEO);
+      const vprof = this.pickBest(caps.videoProfiles, 1920, 1080) as camera.VideoProfile;
+      if (!vprof) {
+        step('FAIL: no video profile supported');
+        return;
+      }
+      step(`R3: profile ${vprof.size.width}x${vprof.size.height}`);
+      this.recPath = this.ctx().filesDir +
+        `/rec_${Date.now()}.mp4`;
+      const file = fs.openSync(this.recPath,
+        fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE | fs.OpenMode.TRUNC);
+      this.recFd = file.fd;
+      step('R4: create AVRecorder...');
+      this.avRecorder = await media.createAVRecorder();
+      step('R5: prepare...');
+      const cfg: media.AVRecorderConfig = {
+        videoSourceType: media.VideoSourceType.VIDEO_SOURCE_TYPE_SURFACE_ES,
+        url: `fd://${this.recFd}`,
+        profile: {
+          fileFormat: media.ContainerFormatType.CFT_MPEG_4,
+          videoBitrate: 12000000,
+          videoCodec: 'video/avc',
+          videoFrameWidth: vprof.size.width,
+          videoFrameHeight: vprof.size.height,
+          videoFrameRate: 30,
+        } as media.AVRecorderProfile,
+      };
+      await this.avRecorder.prepare(cfg);
+      step('R6: get input surface...');
+      const surfaceId: string = await this.avRecorder.getInputSurface();
+      step('R7: create video output...');
+      this.videoOut = camMgr.createVideoOutput(vprof, surfaceId);
+      step('R8: attach to session...');
+      session.beginConfig();
+      session.addOutput(this.videoOut);
+      await session.commitConfig();
+      step('R9: recorder start...');
+      await this.avRecorder.start();
+      this.recording = true;
+      this.recSecs = 0;
+      this.recTimer = setInterval(() => { this.recSecs += 1; }, 1000);
+      step(`RECORDING ${vprof.size.width}x${vprof.size.height}`);
+    } catch (err) {
+      const e = err as BusinessError;
+      this.statusText = `FAIL: ${e.message} (code=${e.code})`;
+      console.error(`[CamRec] startRecording failed: ${e.code} ${e.message}`);
+      await this.cleanupRec();
+    }
+  }
+
+  private async stopRecording(): Promise<void> {
+    try {
+      this.statusText = 'æ”¶å°¾...';
+      if (this.recTimer >= 0) {
+        clearInterval(this.recTimer);
+        this.recTimer = -1;
+      }
+      if (this.avRecorder) {
+        await this.avRecorder.stop();
+        await this.avRecorder.release();
+        this.avRecorder = null;
+      }
+      const session = this.session;
+      if (session && this.videoOut) {
+        session.beginConfig();
+        session.removeOutput(this.videoOut);
+        await session.commitConfig();
+      }
+      if (this.videoOut) {
+        await this.videoOut.release();
+        this.videoOut = null;
+      }
+      if (this.recFd >= 0) {
+        fs.closeSync(this.recFd);
+        this.recFd = -1;
+      }
+      this.recording = false;
+      this.lastFile = this.recPath;
+      this.statusText = `å·²ä¿å­˜: ${this.recPath.split('/').pop()}`;
+    } catch (err) {
+      const e = err as BusinessError;
+      this.statusText = `åœæ­¢å¤±è´¥: ${e.message} (code=${e.code})`;
+      this.recording = false;
+      await this.cleanupRec();
+    }
+  }
+
+  private async cleanupRec(): Promise<void> {
+    if (this.recTimer >= 0) {
+      clearInterval(this.recTimer);
+      this.recTimer = -1;
+    }
+    try {
+      if (this.avRecorder) { await this.avRecorder.release(); this.avRecorder = null; }
+      const session = this.session;
+      if (session && this.videoOut) {
+        session.beginConfig();
+        session.removeOutput(this.videoOut);
+        await session.commitConfig();
+      }
+      if (this.videoOut) { await this.videoOut.release(); this.videoOut = null; }
+      if (this.recFd >= 0) { fs.closeSync(this.recFd); this.recFd = -1; }
+    } catch (e) {
+      /* ignore */
+    }
+    this.recording = false;
+  }
+
+  private async toggle(): Promise<void> {
+    if (this.toggling) {
+      return;
+    }
+    this.toggling = true;
+    if (this.recording) {
+      await this.stopRecording();
+    } else {
+      await this.startRecording();
+    }
+    this.toggling = false;
+  }
+
+  private async stopCamera(): Promise<void> {
+    if (this.recording) {
+      await this.stopRecording();
+    }
+    try {
+      if (this.session) {
+        await this.session.release();
+        this.session = null;
+      }
+      if (this.previewOut) { await this.previewOut.release(); this.previewOut = null; }
+      if (this.camInput) { this.camInput.close(); this.camInput = null; }
+      if (this.camMgr) { this.camMgr = null; }
+      this.cameraBooted = false;
+    } catch (err) {
+      console.error('stopCamera failed');
+    }
+  }
+
+  build() {
+    Stack() {
+      XComponent({ id: 'camrec_preview', type: XComponentType.SURFACE, controller: this.xcompController })
+        .width('100%')
+        .height('100%')
+        .onLoad(() => {
+          this.boot(this.xcompController.getXComponentSurfaceId());
+        })
+
+      Column() {
+        Blank()
+
+        /* å½•åˆ¶æ—¶é•¿ + çº¢ç‚¹ */
+        Row({ space: 10 }) {
+          Circle({ width: 18, height: 18 })
+            .fill(this.recording ? (this.recSecs % 2 === 0 ? '#ff3b30' : '#88202010') : '#555555')
+          Text(this.recording ? `${this.recSecs}s` : (this.lastFile ? this.statusText : this.statusText))
+            .fontSize(18)
+            .fontColor('#ffffff')
+        }
+        .padding(10)
+        .backgroundColor('#66000000')
+        .borderRadius(10)
+
+        /* å¤§æŒ‰é’® */
+        Button(this.recording ? 'åœæ­¢å½•åƒ' : 'å¼€å§‹å½•åƒ')
+          .width('80%')
+          .height(96)
+          .fontSize(30)
+          .fontColor('#ffffff')
+          .backgroundColor(this.recording ? '#e05555' : '#22c58b')
+          .margin({ bottom: 40 })
+          .onClick(() => {
+            this.toggle();
+          })
+      }
+      .justifyContent(FlexAlign.End)
+      .width('100%')
+      .height('100%')
+    }
+    .width('100%')
+    .height('100%')
+    .backgroundColor('#000000')
+  }
+
+  aboutToDisappear(): void {
+    this.stopCamera();
+  }
+
+  onPageHide(): void {
+    this.stopCamera();
+  }
+
+  onPageShow(): void {
+    if (!this.cameraBooted && !this.camMgr) {
+      this.boot(this.xcompController.getXComponentSurfaceId());
+    }
+  }
+}
+ÀÔrC”®@kit.CameraKit­@kit.MediaKit¯@kit.AbilityKit°@kit.CoreFileKitÔrD—ªassertions¨external¢id¤meta±moduleSideEffectsªresolvedByµsyntheticNamedExportsAÃÙ; hvigor_ignore__opt_ohos510_18_ets_kits_@kit.CameraKit.d.tsÔrE‘¯hostModulesInfo‘ÔrF’²hostDependencyName®hostModuleName®@kit.CameraKit¥entryÃªoh-resolveÂDAÃÙ: hvigor_ignore__opt_ohos510_18_ets_kits_@kit.MediaKit.d.tsE‘F­@kit.MediaKit¥entryÃªoh-resolveÂDAÃÙ< hvigor_ignore__opt_ohos510_18_ets_kits_@kit.AbilityKit.d.tsE’F¯@kit.AbilityKit¥entryF¯@kit.AbilityKit¥entryÃªoh-resolveÂDAÃÙ= hvigor_ignore__opt_ohos510_18_ets_kits_@kit.CoreFileKit.d.tsE‘F°@kit.CoreFileKit¥entryÃªoh-resolveÂ“ÔrG–§version¤fileªsourceRoot§sources¥names¨mappings¨Index.js ‘©Index.etsÜÈ‘”    ‘” ˜”   ” ”	 	” ” ” ”' '”( (˜”   ” ”	 	” ” ” ”% %”& &˜”   ” ”	 	” ” $”" *”3 ;”4 <š”  	 ” 	”	 		” 	” 	” 	” 	” 	”/ 	/”0 	0’” ” ‘”  ’”9 ”ÌC (’”8 ”= #’”6 ”7 ’”7 ”9 ”” 2”# 6”7 ÌJ”9 ÌL’” 0” 4’” 0” 4’” +” /’” 4” 8’” 0” 4’” 0” 4“” ” ” ’” ” “” ” ” ’” "”! '’” ” "’” ” #‘” 	0’” 	” ’” 	” ’” 	” ’” 	” ’” 	” ’” 	” ’” 	” ’” 	” ’”  
+”  —” !” !” !” !” !” !6”  !7’” "” "”” $
+”	 $”
+ $” $!’” %” %™” &” &” &” &”+ &%”, &&”; &5”= &7”> &8Ü ” '” '” '” '” '”# '”$ '”> '8”? '9”ÌC '=”ÌD '>”ÌG 'ÌA”ÌI 'ÌC”ÌK 'ÌE”ÌL 'ÌF”Ìd 'Ì^”Ìe 'Ì_”Ìf 'Ì`”Ìg 'ÌaÜ ” (” (” (” (”" (”# (”( ("”) (#”* ($”+ (-”- (/”/ (1”0 (2”1 (3”6 (8”7 (9”8 (:”9 (;‘”	 )”” )” )” )” )–” *” *” *” *” *$” *%›” +” +
+” +” +” +”) +#”* +$”+ +%”2 +,”4 +.”5 +/”” ,” ,” ,” ,‘”	 -’” .” .˜” 0
+” 0” 0” 02” 04” 0=” 0?” 0ÌH–” 1” 1” 1” 1&” 1*” 1+–” 2” 2” 2” 2” 2” 2—” 3” 3	” 3” 3” 3”  3”" 3Ü ” 4” 4” 4” 4” 4” 4” 4” 4”  4”! 4”% 4”& 4 ”+ 4%”. 4(”/ 4)”0 4*”3 4-”7 41”8 42”; 45”< 46”= 47”> 48”ÌB 4<”ÌC 4=”ÌI 4ÌC”ÌL 4ÌF”ÌM 4ÌG”ÌN 4ÌH”ÌO 4ÌI–” 5” 5
+” 5” 5” 5” 5•” 5” 5” 5” 5” 5•” 5 ” 5$” 5'” 5(” 5)‘” 5+‘”	 6”” 7” 7” 7” 7’” 8” 8–” :
+”	 :”
+ :” :” :” :&” ;” ;” ;” ;” ;” ;”  ;”! ;”- ;)”1 ;-”5 ;1”6 ;2”< ;8”> ;:’” <” <‘”	 =—” >” >” >	” >” >” >” >™” ?” ?” ?	” ?” ?” ?”) ?%”+ ?'”- ?)—” Ì@” Ì@
+” Ì@” Ì@” Ì@”' Ì@!”( Ì@"—” ÌA” ÌA
+” ÌA” ÌA” ÌA”  ÌA”! ÌA’” ÌB” ÌB‘”	 ÌC’” ÌD” ÌDŸ” ÌE” ÌE
+” ÌE” ÌE” ÌE”  ÌE”! ÌE”1 ÌE+”2 ÌE,”6 ÌE0”7 ÌE1”: ÌE4”< ÌE6”= ÌE7”> ÌE8›” ÌF” ÌF” ÌF” ÌF/” ÌF3” ÌF4”$ ÌF:”% ÌF;”8 ÌFÌN”: ÌFÌP”; ÌFÌQ˜” ÌG” ÌG
+” ÌG” ÌG” ÌG”  ÌG”! ÌG”# ÌG—” ÌH” ÌH” ÌH” ÌH”" ÌH”* ÌH"”+ ÌH#—” ÌI” ÌI” ÌI” ÌI” ÌI”$ ÌI”% ÌI’” ÌJ” ÌJ‘” ÌKÜ ” ÌL” ÌL” ÌL” ÌM” ÌM” ÌM”$ ÌM”% ÌM”ÌA ÌM0”ÌB ÌM1”ÌF ÌM5”ÌG ÌM6”ÌH ÌM7”ÌI ÌM8”ÌK ÌM:”ÌQ ÌMÌ@”ÌR ÌMÌA”Ì[ ÌMÌJ”Ì\ ÌMÌK”Ìh ÌMÌW”Ìi ÌMÌX”Ìj ÌMÌYÜ ” ÌN” ÌN” ÌN” ÌN”  ÌN”! ÌN”) ÌN#”* ÌN$”. ÌN(”/ ÌN)”> ÌN8”Ì@ ÌN:”ÌD ÌN>”ÌF ÌNÌ@”ÌJ ÌNÌD”ÌK ÌNÌE”ÌL ÌNÌF•” ÌO” ÌO
+” ÌO” ÌO” ÌO—” ÌP” ÌP” ÌP” ÌP”" ÌP”+ ÌP#”, ÌP$—” ÌQ” ÌQ” ÌQ” ÌQ” ÌQ”$ ÌQ”% ÌQ’” ÌR” ÌR‘” ÌSÜ ” ÌT” ÌT
+” ÌT” ÌT” ÌT”  ÌT”! ÌT”' ÌT!”( ÌT"”9 ÌT3”: ÌT4”> ÌT8”? ÌT9”Ì@ ÌT:”ÌA ÌT;”ÌB ÌT<”ÌC ÌT=™” ÌU” ÌU” ÌU” ÌU” ÌU”  ÌU”$ ÌU”& ÌU ”' ÌU!Ü ” ÌV” ÌV
+” ÌV” ÌV” ÌV”" ÌV”# ÌV”) ÌV#”* ÌV$”= ÌV7”> ÌV8”ÌE ÌV?”ÌG ÌVÌA”ÌP ÌVÌJ”ÌQ ÌVÌK”ÌR ÌVÌLÜ ” ÌX” ÌX
+” ÌX” ÌX” ÌX” ÌX”  ÌX”& ÌX ”' ÌX!”4 ÌX.”5 ÌX?”; ÌXÌE”< ÌXÌF”ÌE ÌXÌO”ÌF ÌXÌP”ÌR ÌXÌ\”ÌS ÌXÌ]”ÌT ÌXÌ^˜” ÌY” ÌY” ÌY” ÌY”  ÌY”! ÌY”( ÌY"”) ÌY#–” ÌZ” ÌZ” ÌZ” ÌZ”! ÌZ”" ÌZš” Ì[” Ì[” Ì[” Ì[” Ì[”! Ì[”" Ì[”* Ì[$”+ Ì[%”, Ì[&š” Ì\” Ì\” Ì\” Ì\” Ì\”" Ì\”# Ì\”- Ì\'”. Ì\(”/ Ì\)’” Ì]”> Ì]8—” Ì^” Ì^” Ì^” Ì^”& Ì^ ”( Ì^"”) Ì^#—” Ì_” Ì_” Ì_” Ì_” Ì_”! Ì_”" Ì_—” Ì`” Ì`
+” Ì`” Ì`”  Ì`”$ Ì`”% Ì`—” Ìa” Ìa
+” Ìa” Ìa” Ìa”, Ìa&”- Ìa'‘”	 Ìb”” Ìb” Ìb” Ìb” Ìb–” Ìc” Ìc” Ìc” Ìc” Ìc$” Ìc%Ÿ” Ìd” Ìd
+” Ìd” Ìd” Ìd”) Ìd#”* Ìd$”+ Ìd%”2 Ìd,”< Ìd6”= Ìd7”> Ìd8”ÌB Ìd<”ÌE Ìd?”ÌF ÌdÌ@‘”	 Ìe—” Ìf” Ìf” Ìf	” Ìf” Ìf” Ìf” Ìf’” Ìg” Ìg’” Ìi” Ìi”” Ìj
+”	 Ìj”
+ Ìj” Ìj˜” Ìk” Ìk
+” Ìk” Ìk” Ìk” Ìk”" Ìk”# Ìk˜” Ìl” Ìl
+” Ìl” Ìl” Ìl” Ìl”$ Ìl ”% Ìl!˜” Ìm” Ìm” Ìm	” Ìm” Ìm” Ìm” Ìm”! Ìm’” Ìn” Ìn‘”	 Ìo˜” Ìp” Ìp
+” Ìp” Ìp” Ìp” Ìp” Ìp%” Ìp'—” Ìq” Ìq
+” Ìq” Ìq” Ìq”! Ìq”" Ìqš” Ìr” Ìr” Ìr” Ìr” Ìr”% Ìr”( Ìr"”* Ìr$”+ Ìr%”, Ìr&“” Ìs”	 Ìs”
+ Ìs’” Ìt” Ìt–” Ìu” Ìu
+” Ìu”+ Ìu%”, Ìu&”- Ìu'™” Ìv” Ìv” Ìv” Ìv/” Ìv5”  Ìv6”3 ÌvÌI”5 ÌvÌK”6 ÌvÌL–” Ìw” Ìw
+” Ìw”. Ìw(”/ Ìw)”0 Ìw*Ü ” Ìx” Ìx” Ìx” Ìy” Ìy”  Ìy”< Ìy+”= Ìy,”ÌA Ìy0”ÌB Ìy1”ÌC Ìy2”ÌD Ìy3”ÌF Ìy5”ÌL Ìy;”ÌM Ìy<”ÌV ÌyÌE”ÌW ÌyÌF”Ìc ÌyÌR”Ìd ÌyÌS”Ìe ÌyÌTÜ ” Ìz” Ìz” Ìz” Ìz” Ìz” Ìz”' Ìz!”( Ìz"”, Ìz&”- Ìz'”: Ìz4”< Ìz6”Ì@ Ìz:”ÌB Ìz<”ÌF ÌzÌ@”ÌG ÌzÌX”ÌH ÌzÌY•” Ì{” Ì{
+” Ì{” Ì{” Ì{–” Ì|” Ì|” Ì|”7 Ì|/”8 Ì|0”9 Ì|1’” Ì}” Ì}‘” Ì~Ü ” Ì” Ì
+” Ì”  Ì”% Ì”& Ì ”* Ì$”+ Ì%”0 Ì*”4 Ì.”9 Ì3”: Ì4”> Ì8”? Ì9”ÌE Ì?”ÌG ÌÌA”ÌH ÌÌB”ÌI ÌÌC›” Ì€” Ì€
+” Ì€” Ì€” Ì€” Ì€”  Ì€”# Ì€”% Ì€”& Ì€ ”. Ì€(˜” Ì” Ì” Ì” Ì”  Ì”" Ì”( Ì ”) Ì!Ü ” Ì‚” Ì‚” Ì‚” Ì‚” Ì‚” Ì‚”$ Ì‚”% Ì‚”) Ì‚#”* Ì‚$”1 Ì‚+”3 Ìƒ”5 Ìƒ
+”6 Ìƒ”> Ìƒ”? Ìƒ”ÌI Ìƒ”ÌL Ìƒ!”ÌN Ìƒ#”ÌO Ìƒ$”ÌW Ìƒ,”ÌX Ìƒ-”Ì^ Ìƒ3”Ìa Ìƒ6”Ìc Ìƒ8”Ìd Ìƒ9”Ìl ÌƒÌA”Ìm ÌƒÌB”Ìr ÌƒÌG”Ìs ÌƒÌH”Ìt ÌƒÌI™” Ì„” Ì„
+” Ì„” Ì„” Ì„” Ì„” Ì„”  Ì„”! Ì„–” Ì…” Ì…
+” Ì…”+ Ì…%”, Ì…&”- Ì…'›” Ì†” Ì†
+” Ì†” Ì†” Ì†”$ Ì†”) Ì†#”* Ì†$”: Ì†4”< Ì†6”= Ì†7–” Ì‡” Ì‡
+” Ì‡”! Ì‡”" Ì‡”# Ì‡”” Ìˆ” Ìˆ” Ìˆ” Ìˆ*˜” Ì‰” Ì‰”! Ì‰”& Ì‰”' Ì‰”6 Ì‰.”7 Ì‰/”ÌS Ì‰ÌK˜” ÌŠ” ÌŠ” ÌŠ” ÌŠ”! ÌŠ”" ÌŠ”' ÌŠ”) ÌŠ!“” Ì‹” Ì‹” Ì‹˜” ÌŒ
+” ÌŒ”  ÌŒ”% ÌŒ”& ÌŒ”9 ÌŒ/”: ÌŒ0”ÌD ÌŒ:”” Ì
+”  Ì”" Ì”* Ì ”” Ì
+” Ì”  Ì”+ Ì!˜” Ì
+”# Ì”% Ì”* Ì ”+ Ì!”/ Ì%”0 Ì&”5 Ì+˜” Ì
+”$ Ì”& Ì”+ Ì!”, Ì"”0 Ì&”1 Ì'”7 Ì-”” Ì‘
+”" Ì‘”$ Ì‘”& Ì‘‘” Ì’$’” Ì“” Ì“›” Ì”” Ì”” Ì”” Ì””! Ì””" Ì””) Ì”#”* Ì”$”- Ì”'”. Ì”(”/ Ì”)–” Ì•” Ì•
+” Ì•”+ Ì•%”, Ì•&”- Ì•'œ” Ì–” Ì–” Ì–” Ì– ”$ Ì–&”( Ì–*”) Ì–+”3 Ì–5”4 Ì–6”ÌC Ì–ÌE”ÌE Ì–ÌG”ÌF Ì–ÌH–” Ì—” Ì—
+” Ì—”- Ì—'”. Ì—(”/ Ì—)” Ì˜” Ì˜
+” Ì˜” Ì˜” Ì˜”" Ì˜”# Ì˜”4 Ì˜.”5 Ì˜/”: Ì˜4”< Ì˜6”ÌE Ì˜?”ÌF Ì˜Ì@”ÌG Ì˜ÌA–” Ì™” Ì™
+” Ì™”+ Ì™%”, Ì™&”- Ì™'–” Ìš” Ìš” Ìš” Ìš”! Ìš”" Ìšš” Ì›” Ì›” Ì›” Ì›” Ì›”" Ì›”# Ì›”+ Ì›%”, Ì›&”- Ì›'—” Ìœ” Ìœ” Ìœ” Ìœ”& Ìœ ”( Ìœ"”) Ìœ#–” Ì” Ì
+” Ì”( Ì"”) Ì#”* Ì$™” Ì” Ì” Ì” Ì”! Ì”" Ì”' Ì!”) Ì#”* Ì$—” ÌŸ” ÌŸ
+” ÌŸ” ÌŸ” ÌŸ”! ÌŸ”" ÌŸ—” Ì ” Ì 
+” Ì ” Ì ” Ì ” Ì ” Ì Ü ” Ì¡” Ì¡
+” Ì¡” Ì¡” Ì¡”' Ì¡!”( Ì¡"”+ Ì¡%”- Ì¡'”0 Ì¡*”4 Ì¡.”5 Ì¡/”< Ì¡6”Ì@ Ì¡:”ÌA Ì¡;”ÌB Ì¡<”ÌC Ì¡=”ÌD Ì¡>”ÌF Ì¡Ì@”ÌJ Ì¡ÌD”ÌK Ì¡ÌE”ÌL Ì¡ÌFÜ ” Ì¢” Ì¢
+” Ì¢” Ì¢”# Ì¢”$ Ì¢”( Ì¢"”) Ì¢#”. Ì¢(”2 Ì¢,”7 Ì¢1”8 Ì¢2”< Ì¢6”= Ì¢7”ÌC Ì¢=”ÌE Ì¢?”ÌF Ì¢Ì@”ÌG Ì¢ÌA‘”	 Ì£”” Ì£” Ì£” Ì£” Ì£–” Ì¤” Ì¤” Ì¤” Ì¤” Ì¤$” Ì¤%Ÿ” Ì¥” Ì¥
+” Ì¥” Ì¥” Ì¥”' Ì¥!”( Ì¥"”) Ì¥#”0 Ì¥*”: Ì¥4”; Ì¥5”< Ì¥6”Ì@ Ì¥:”ÌC Ì¥=”ÌD Ì¥>Ü ” Ì¦” Ì¦” Ì¦” Ì¦” Ì¦”= Ì¦7”> Ì¦8”? Ì¦9”ÌC Ì¦=”ÌG Ì¦ÌA”ÌH Ì¦ÌB”ÌI Ì¦ÌC”ÌP Ì¦ÌJ”ÌR Ì¦ÌL”ÌS Ì¦ÌM”ÌT Ì¦ÌN—” Ì§” Ì§” Ì§” Ì§”! Ì§”# Ì§”$ Ì§‘”	 Ì¨’” Ì©” Ì©”” Ì«
+”	 Ì«”
+ Ì«” Ì«’” Ì¬” Ì¬—” Ì­” Ì­
+” Ì­” Ì­” Ì­”% Ì­”& Ì­ ˜” Ì®” Ì®
+” Ì®” Ì®” Ì®”! Ì®”" Ì®”$ Ì®˜” Ì¯” Ì¯” Ì¯”" Ì¯”# Ì¯”+ Ì¯#”, Ì¯$”- Ì¯%˜” Ì°” Ì°” Ì°” Ì°”  Ì°”! Ì°”" Ì°”# Ì°‘” Ì±–” Ì²” Ì²
+” Ì²” Ì²” Ì²”! Ì²™” Ì³” Ì³” Ì³” Ì³”% Ì³”& Ì³”* Ì³"”, Ì³$”- Ì³%™” Ì´” Ì´” Ì´” Ì´”% Ì´”& Ì´”- Ì´%”/ Ì´'”0 Ì´(—” Ìµ” Ìµ” Ìµ” Ìµ”" Ìµ”& Ìµ”' Ìµ‘” Ì¶˜” Ì·” Ì·” Ì·” Ì·”  Ì·”! Ì·”( Ì·"”) Ì·#˜” Ì¸” Ì¸
+” Ì¸” Ì¸” Ì¸”  Ì¸”( Ì¸"”* Ì¸$–” Ì¹” Ì¹” Ì¹”# Ì¹”% Ì¹”& Ì¹š” Ìº” Ìº” Ìº”$ Ìº”% Ìº”) Ìº!”* Ìº"”2 Ìº*”3 Ìº+”4 Ìº,—” Ì»” Ì»” Ì»” Ì»”* Ì»"”, Ì»$”- Ì»%‘” Ì¼–” Ì½” Ì½
+” Ì½” Ì½” Ì½” Ì½™” Ì¾” Ì¾” Ì¾” Ì¾”# Ì¾”$ Ì¾”+ Ì¾#”- Ì¾%”. Ì¾&—” Ì¿” Ì¿” Ì¿” Ì¿”  Ì¿”$ Ì¿”% Ì¿‘” ÌÀ˜” ÌÁ” ÌÁ
+” ÌÁ” ÌÁ” ÌÁ” ÌÁ” ÌÁ”! ÌÁš” ÌÂ” ÌÂ
+” ÌÂ” ÌÂ” ÌÂ”! ÌÂ”" ÌÂ”' ÌÂ”( ÌÂ ”) ÌÂ!˜” ÌÃ” ÌÃ” ÌÃ” ÌÃ” ÌÃ” ÌÃ” ÌÃ”  ÌÃ‘” ÌÄ—” ÌÅ” ÌÅ
+” ÌÅ” ÌÅ” ÌÅ”" ÌÅ”# ÌÅ™” ÌÆ” ÌÆ
+” ÌÆ” ÌÆ” ÌÆ”  ÌÆ”! ÌÆ”( ÌÆ"”) ÌÆ#Ü ” ÌÇ” ÌÇ
+” ÌÇ” ÌÇ” ÌÇ”& ÌÇ ”* ÌÇ$”+ ÌÇ%”2 ÌÇ,”3 ÌÇ-”8 ÌÇ2”9 ÌÇ3”< ÌÇ6”= ÌÇ7”> ÌÇ8”ÌA ÌÇ;”ÌC ÌÇ=”ÌE ÌÇ?”ÌF ÌÇÌ@‘”	 ÌÈ”” ÌÈ” ÌÈ” ÌÈ” ÌÈ–” ÌÉ” ÌÉ” ÌÉ” ÌÉ” ÌÉ$” ÌÉ%Ÿ” ÌÊ” ÌÊ
+” ÌÊ” ÌÊ” ÌÊ”' ÌÊ!”( ÌÊ"”) ÌÊ#”0 ÌÊ*”: ÌÊ4”; ÌÊ5”< ÌÊ6”Ì@ ÌÊ:”ÌC ÌÊ=”ÌD ÌÊ>—” ÌË” ÌË
+” ÌË” ÌË” ÌË”" ÌË”# ÌË—” ÌÌ” ÌÌ” ÌÌ” ÌÌ”! ÌÌ”# ÌÌ”$ ÌÌ‘”	 ÌÍ’” ÌÎ” ÌÎ”” ÌĞ
+”	 ÌĞ”
+ ÌĞ” ÌĞ˜” ÌÑ” ÌÑ” ÌÑ” ÌÑ” ÌÑ” ÌÑ” ÌÑ”  ÌÑ˜” ÌÒ” ÌÒ” ÌÒ” ÌÒ” ÌÒ”' ÌÒ!”( ÌÒ"”) ÌÒ#˜” ÌÓ” ÌÓ
+” ÌÓ” ÌÓ” ÌÓ” ÌÓ” ÌÓ” ÌÓ‘”	 ÌÔ’” ÌÕ” ÌÕ–” ÌÖ” ÌÖ
+” ÌÖ” ÌÖ” ÌÖ”! ÌÖ™” ÌÖ” ÌÖ#” ÌÖ'” ÌÖ(”% ÌÖ2”& ÌÖ3”- ÌÖ:”/ ÌÖ<”0 ÌÖ=—” ÌÖ>” ÌÖÌB” ÌÖÌC” ÌÖÌM”" ÌÖÌP”& ÌÖÌT”' ÌÖÌU‘” ÌÖÌW˜” Ì×” Ì×” Ì×” Ì×”  Ì×”! Ì×”( Ì×"”) Ì×#˜” ÌØ” ÌØ
+” ÌØ” ÌØ” ÌØ”  ÌØ”( ÌØ"”* ÌØ$–” ÌÙ” ÌÙ” ÌÙ”# ÌÙ”% ÌÙ”& ÌÙš” ÌÚ” ÌÚ” ÌÚ”$ ÌÚ”% ÌÚ”) ÌÚ!”* ÌÚ"”2 ÌÚ*”3 ÌÚ+”4 ÌÚ,—” ÌÛ” ÌÛ” ÌÛ” ÌÛ”* ÌÛ"”, ÌÛ$”- ÌÛ%‘” ÌÜ–” Ìİ” Ìİ
+” Ìİ” Ìİ” Ìİ” Ìİ™” Ìİ” Ìİ!” Ìİ%” Ìİ&”# Ìİ.”$ Ìİ/”+ Ìİ6”- Ìİ8”. Ìİ9—” Ìİ:” Ìİ>” Ìİ?” ÌİÌG”  ÌİÌJ”$ ÌİÌN”% ÌİÌO‘” ÌİÌQ˜” ÌŞ” ÌŞ
+” ÌŞ” ÌŞ” ÌŞ” ÌŞ” ÌŞ”! ÌŞš” ÌŞ” ÌŞ” ÌŞ ” ÌŞ)” ÌŞ*”! ÌŞ.”" ÌŞ/”' ÌŞ4”( ÌŞ5”) ÌŞ6˜” ÌŞ7” ÌŞ;” ÌŞ<” ÌŞÌA” ÌŞÌD” ÌŞÌE” ÌŞÌF”  ÌŞÌG‘” ÌŞÌI‘”	 Ìß”” Ìß” Ìß” Ìß” Ìß’” Ìà” Ìà‘”	 Ìá—” Ìâ” Ìâ” Ìâ	” Ìâ” Ìâ” Ìâ” Ìâ’” Ìã” Ìã”” Ìå
+”	 Ìå”
+ Ìå” Ìå–” Ìæ” Ìæ” Ìæ” Ìæ” Ìæ” Ìæ’” Ìç” Ìç‘”	 Ìè—” Ìé” Ìé” Ìé	” Ìé” Ìé” Ìé” Ìé–” Ìê” Ìê” Ìê” Ìê” Ìê” Ìê—” Ìë” Ìë” Ìë” Ìë”$ Ìë”& Ìë ”' Ìë!‘”	 Ìì‘” Ìì—” Ìí” Ìí” Ìí” Ìí”% Ìí”' Ìí!”( Ìí"‘”	 Ìî—” Ìï” Ìï” Ìï	” Ìï” Ìï” Ìï” Ìï’” Ìğ” Ìğ”” Ìò
+”	 Ìò”
+ Ìò” Ìò–” Ìó” Ìó” Ìó” Ìó” Ìó” Ìó—” Ìô” Ìô” Ìô” Ìô”$ Ìô”& Ìô ”' Ìô!‘”	 Ìõ’” Ìö” Ìö–” Ì÷” Ì÷
+” Ì÷” Ì÷” Ì÷” Ì÷™” Ìø” Ìø” Ìø” Ìø”" Ìø”# Ìø”* Ìø"”, Ìø$”- Ìø%—” Ìù” Ìù” Ìù” Ìù” Ìù”# Ìù”$ Ìù‘” Ìú–” Ìû” Ìû
+” Ìû” Ìû” Ìû”! Ìû™” Ìû” Ìû#” Ìû'” Ìû(”% Ìû2”& Ìû3”- Ìû:”/ Ìû<”0 Ìû=—” Ìû>” ÌûÌB” ÌûÌC” ÌûÌM”" ÌûÌP”& ÌûÌT”' ÌûÌU‘” ÌûÌW–” Ìü” Ìü
+” Ìü” Ìü” Ìü” Ìü˜” Ìü” Ìü” Ìü ” Ìü(” Ìü)”# Ìü.”% Ìü0”& Ìü1—” Ìü2” Ìü6” Ìü7” Ìü?”  ÌüÌB”$ ÌüÌF”% ÌüÌG‘” ÌüÌI–” Ìı” Ìı
+” Ìı” Ìı” Ìı” Ìı—” Ìı” Ìı” Ìı” Ìı$” Ìı'”" Ìı+”# Ìı,‘” Ìı.—” Ìş” Ìş
+” Ìş” Ìş”  Ìş”% Ìş”& Ìş ‘”	 Ìÿ”” Ìÿ” Ìÿ” Ìÿ” Ìÿ˜” Í ” Í ” Í ” Í ” Í ”- Í '”. Í (”/ Í )‘”	 Í’” Í” Í‘” Í’” Í” Í	–” Í” Í	” Í,” Í,
+” Í,” Í,–” Í” Í	” Í-” Í-” Í-” Í-–” Í” Í	” Í.”! Í.”" Í.”+ Í.Ü ” Í” Í” Í”  Í”" Í”$ Í”4 Í'”6 Í)”: Í-”< Í/”ÌJ Í=”ÌK Í>”ÌR ÍÌE”ÌT ÍÌG”Ì^ ÍÌQ”Ì` ÍÌS”Ìd ÍÌW”Ìe ÍÌX”Ìt ÍÌg”Ìv ÍÌi–” Í” Í” Í	” Í” Í”# Í–” Í” Í” Í	” Í” Í”$ Í—” Í” Í” Í		” Í	” Í	”! Í	”# Í	” Í
+
+” Í
+” Í
+” Í
+” Í
+” Í
+” Í
+”. Í
+(”/ Í
+)”ÌE Í
+?”ÌG Í
+ÌA”ÌH Í
+ÌB”ÌI Í
+ÌC’” Í” Í	’” Í” Í˜” Í” Í” Í(”! Í(”" Í(”+ Í(”, Í( ”/ Í(#–” Í” Í” Í)” Í)” Í)” Í)–” Í” Í” Í*” Í*” Í*”  Í*’” Í” Í’” Í” Í’” Í” Í˜” Í” Í” Í” Í” Í”  Í”" Í”$ Í’” Í” Í–” Í” Í” Í	” Í” Í” Í’” Í” Í–” Í” Í” Í	” Í”  Í”+ Í$’” Í” Í–” Í” Í” Í	” Í” Í” Íœ” Í
+” Í” Í” Í”! Í”# Í”% Í”' Í”- Í$”/ Í&”1 Í(”3 Í*Ü  ” Í
+” Í” Í” Í” Í” Í” Í”& Í ”' Í!”( Í"”) Í#”* Í$”. Í(”/ Í)”6 Í0”9 Í3”: Í4”? Í9”Ì@ Í:”ÌA Í;”ÌB Í<”ÌC Í=”ÌL ÍÌF”ÌM ÍÌG”ÌN ÍÌH”ÌO ÍÌI”ÌZ ÍÌT”Ì[ ÍÌU”Ì\ ÍÌV”Ì] ÍÌW”Ì^ ÍÌX”Ìg ÍÌaÜ "” Í
+” Í” Í” Í” Í”& Í”' Í”( Í”) Í ”, Í#”0 Í'”1 Í(”8 Í/”; Í2”< Í3”= Í4”> Í5”? Í6”ÌC Í:”ÌD Í;”ÌL ÍÌC”ÌM ÍÌD”ÌN ÍÌE”ÌO ÍÌF”ÌS ÍÌJ”ÌT ÍÌK”Ì^ ÍÌU”Ì_ ÍÌV”Ì` ÍÌW”Ìa ÍÌX”Ìe ÍÌ\”Ìf ÍÌ]”Ìp ÍÌg”Ìq ÍÌh–” Í
+” Í” Í” Í” Í” Í–” Í
+” Í” Í” Í” Í”$ Í ’” Í
+” Í’” Í” Í’” Í” Í’” Í” Í” Í” Í”# Í”' Í”( Í”1 Í”2 Í”3 Í”4 Í ”: Í&”; Í'”< Í(”= Í)”ÌC Í/’” Í” Í–” Í” Í” Í” Í” Í” Í’” Í” Í–” Í” Í” Í” Í” Í” Í’” Í” Í–” Í” Í” Í ” Í ” Í ” Í ’” Í” Í–” Í” Í” Í!” Í!” Í!”& Í!’” Í” ÍÜ ” Í” Í” Í"”" Í"”# Í"”' Í"”( Í" ”1 Í")”2 Í"*”3 Í"+”4 Í",”= Í"5”> Í"6”? Í"7”Ì@ Í"8”ÌI Í"ÌA’” Í” Íš” Í” Í” Í#” Í#” Í#” Í#”" Í#”$ Í#”& Í#”( Í# ’” Í” Í—” Í” Í” Í$” Í$” Í$” Í$”  Í$–” Í%” Í%” Í%” Í%” Í%” Í%’” Í&
+” Í&’” Í” Í’” Í” Í’” Í” Í’” Í” Í	‘” Í/’” Í1” Í1–” Í2” Í2” Í2	” Í2” Í2” Í2’” Í3” Í3’” Í5” Í5–” Í6” Í6” Í6	” Í6” Í6” Í6’” Í7” Í7’” Í9” Í9œ” Í:” Í:” Í:	” Í:” Í:” Í:”" Í:”# Í:”' Í:#”( Í:$”. Í:*”0 Í:,” Í;” Í;
+” Í;” Í;” Í;” Í;” Í;”* Í;$”+ Í;%”ÌA Í;;”ÌC Í;=”ÌD Í;>”ÌE Í;?‘”	 Í<’” Í=” Í=ÔrH–§version¤file§sources®sourcesContent¥names¨mappingsÀ‘À‘ÀÜÑ‘”    ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”  	 ‘”  
+ ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”    ‘”  ! ‘”  " ‘”  # ‘”  $ ‘”  % ‘”  & ‘”  ' ‘”  ( ‘”  ) ‘”  * ‘”  + ‘”  , ‘”  - ‘”  . ‘”  / ‘”  0 ‘”  1 ‘”  2 ‘”  3 ‘”  4 ‘”  5 ‘”  6 ‘”  7 ‘”  8 ‘”  9 ‘”  : ‘”  ; ‘”  < ‘”  = ‘”  > ‘”  ? ‘”  Ì@ ‘”  ÌA ‘”  ÌB ‘”  ÌC ‘”  ÌD ‘”  ÌE ‘”  ÌF ‘”  ÌG ‘”  ÌH ‘”  ÌI ‘”  ÌJ ‘”  ÌK ‘”  ÌL ‘”  ÌM ‘”  ÌN ‘”  ÌO ‘”  ÌP ‘”  ÌQ ‘”  ÌR ‘”  ÌS ‘”  ÌT ‘”  ÌU ‘”  ÌV ‘”  ÌW ‘”  ÌX ‘”  ÌY ‘”  ÌZ ‘”  Ì[ ‘”  Ì\ ‘”  Ì] ‘”  Ì^ ‘”  Ì_ ‘”  Ì` ‘”  Ìa ‘”  Ìb ‘”  Ìc ‘”  Ìd ‘”  Ìe ‘”  Ìf ‘”  Ìg ‘”  Ìh ‘”  Ìi ‘”  Ìj ‘”  Ìk ‘”  Ìl ‘”  Ìm ‘”  Ìn ‘”  Ìo ‘”  Ìp ‘”  Ìq ‘”  Ìr ‘”  Ìs ‘”  Ìt ‘”  Ìu ‘”  Ìv ‘”  Ìw ‘”  Ìx ‘”  Ìy ‘”  Ìz ‘”  Ì{ ‘”  Ì| ‘”  Ì} ‘”  Ì~ ‘”  Ì ‘”  Ì€ ‘”  Ì ‘”  Ì‚ ‘”  Ìƒ ‘”  Ì„ ‘”  Ì… ‘”  Ì† ‘”  Ì‡ ‘”  Ìˆ ‘”  Ì‰ ‘”  ÌŠ ‘”  Ì‹ ‘”  ÌŒ ‘”  Ì ‘”  Ì ‘”  Ì ‘”  Ì ‘”  Ì‘ ‘”  Ì’ ‘”  Ì“ ‘”  Ì” ‘”  Ì• ‘”  Ì– ‘”  Ì— ‘”  Ì˜ ‘”  Ì™ ‘”  Ìš ‘”  Ì› ‘”  Ìœ ‘”  Ì ‘”  Ì ‘”  ÌŸ ‘”  Ì  ‘”  Ì¡ ‘”  Ì¢ ‘”  Ì£ ‘”  Ì¤ ‘”  Ì¥ ‘”  Ì¦ ‘”  Ì§ ‘”  Ì¨ ‘”  Ì© ‘”  Ìª ‘”  Ì« ‘”  Ì¬ ‘”  Ì­ ‘”  Ì® ‘”  Ì¯ ‘”  Ì° ‘”  Ì± ‘”  Ì² ‘”  Ì³ ‘”  Ì´ ‘”  Ìµ ‘”  Ì¶ ‘”  Ì· ‘”  Ì¸ ‘”  Ì¹ ‘”  Ìº ‘”  Ì» ‘”  Ì¼ ‘”  Ì½ ‘”  Ì¾ ‘”  Ì¿ ‘”  ÌÀ ‘”  ÌÁ ‘”  ÌÂ ‘”  ÌÃ ‘”  ÌÄ ‘”  ÌÅ ‘”  ÌÆ ‘”  ÌÇ ‘”  ÌÈ ‘”  ÌÉ ‘”  ÌÊ ‘”  ÌË ‘”  ÌÌ ‘”  ÌÍ ‘”  ÌÎ ‘”  ÌÏ ‘”  ÌĞ ‘”  ÌÑ ‘”  ÌÒ ‘”  ÌÓ ‘”  ÌÔ ‘”  ÌÕ ‘”  ÌÖ ‘”  Ì× ‘”  ÌØ ‘”  ÌÙ ‘”  ÌÚ ‘”  ÌÛ ‘”  ÌÜ ‘”  Ìİ ‘”  ÌŞ ‘”  Ìß ‘”  Ìà ‘”  Ìá ‘”  Ìâ ‘”  Ìã ‘”  Ìä ‘”  Ìå ‘”  Ìæ ‘”  Ìç ‘”  Ìè ‘”  Ìé ‘”  Ìê ‘”  Ìë ‘”  Ìì ‘”  Ìí ‘”  Ìî ‘”  Ìï ‘”  Ìğ ‘”  Ìñ ‘”  Ìò ‘”  Ìó ‘”  Ìô ‘”  Ìõ ‘”  Ìö ‘”  Ì÷ ‘”  Ìø ‘”  Ìù ‘”  Ìú ‘”  Ìû ‘”  Ìü ‘”  Ìı ‘”  Ìş ‘”  Ìÿ ‘”  Í  ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í	 ‘”  Í
+ ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í  ‘”  Í! ‘”  Í" ‘”  Í# ‘”  Í$ ‘”  Í% ‘”  Í& ‘”  Í' ‘”  Í( ‘”  Í) ‘”  Í* ‘”  Í+ ‘”  Í, ‘”  Í- ‘”  Í. ‘”  Í/ ‘”  Í0 ‘”  Í1 ‘”  Í2 ‘”  Í3 ‘”  Í4 ‘”  Í5 ‘”  Í6 ‘”  Í7 ‘”  Í8 ‘”  Í9 ‘”  Í: ‘”  Í; ‘”  Í< ‘”  Í= ‘”  Í> ‘”  Í? ‘”  Í@ ‘”  ÍA ‘”  ÍB ‘”  ÍC ‘”  ÍD ‘”  ÍE ‘”  ÍF ‘”  ÍG ‘”  ÍH ‘”  ÍI ‘”  ÍJ ‘”  ÍK ‘”  ÍL ‘”  ÍM ‘”  ÍN ‘”  ÍO ‘”  ÍP ‘”  ÍQ ‘”  ÍR ‘”  ÍS ‘”  ÍT ‘”  ÍU ‘”  ÍV ‘”  ÍW ‘”  ÍX ‘”  ÍY ‘”  ÍZ ‘”  Í[ ‘”  Í\ ‘”  Í] ‘”  Í^ ‘”  Í_ ‘”  Í` ‘”  Ía ‘”  Íb ‘”  Íc ‘”  Íd ‘”  Íe ‘”  Íf ‘”  Íg ‘”  Íh ‘”  Íi ‘”  Íj ‘”  Ík ‘”  Íl ‘”  Ím ‘”  Ín ‘”  Ío ‘”  Íp ‘”  Íq ‘”  Ír ‘”  Ís ‘”  Ít ‘”  Íu ‘”  Ív ‘”  Íw ‘”  Íx ‘”  Íy ‘”  Íz ‘”  Í{ ‘”  Í| ‘”  Í} ‘”  Í~ ‘”  Í ‘”  Í€ ‘”  Í ‘”  Í‚ ‘”  Íƒ ‘”  Í„ ‘”  Í… ‘”  Í† ‘”  Í‡ ‘”  Íˆ ‘”  Í‰ ‘”  ÍŠ ‘”  Í‹ ‘”  ÍŒ ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í‘ ‘”  Í’ ‘”  Í“ ‘”  Í” ‘”  Í• ‘”  Í– ‘”  Í— ‘”  Í˜ ‘”  Í™ ‘”  Íš ‘”  Í› ‘”  Íœ ‘”  Í ‘”  Í ‘”  ÍŸ ‘”  Í  ‘”  Í¡ ‘”  Í¢ ‘”  Í£ ‘”  Í¤ ‘”  Í¥ ‘”  Í¦ ‘”  Í§ ‘”  Í¨ ‘”  Í© ‘”  Íª ‘”  Í« ‘”  Í¬ ‘”  Í­ ‘”  Í® ‘”  Í¯ ‘”  Í° ‘”  Í± ‘”  Í² ‘”  Í³ ‘”  Í´ ‘”  Íµ ‘”  Í¶ ‘”  Í· ‘”  Í¸ ‘”  Í¹ ‘”  Íº ‘”  Í» ‘”  Í¼ ‘”  Í½ ‘”  Í¾ ‘”  Í¿ ‘”  ÍÀ ‘”  ÍÁ ‘”  ÍÂ ‘”  ÍÃ ‘”  ÍÄ ‘”  ÍÅ ‘”  ÍÆ ‘”  ÍÇ ‘”  ÍÈ ‘”  ÍÉ ‘”  ÍÊ ‘”  ÍË ‘”  ÍÌ ‘”  ÍÍ ‘”  ÍÎ ‘”  ÍÏ ‘”  ÍĞ ÔrI’§missing¦pluginÃ¦genAbcÂÔ  ÔrJ”²dynamicImportCache¹exportAllDeclarationCache»exportNamedDeclarationCache«importCache”ÔrK•¤type¥start£endªspecifiers¦source±ImportDeclarationÍ
+Í2‘ÔrL•¤type¥start£end¨imported¥local¯ImportSpecifierÍÍÔrM”¤type¥start£end¤nameªIdentifierÍÍ¦cameraMªIdentifierÍÍ¦cameraÔrN•¤type¥start£end¥value£raw§LiteralÍ!Í1®@kit.CameraKit°'@kit.CameraKit'K±ImportDeclarationÍ4ÍZ‘L¯ImportSpecifierÍ=ÍBMªIdentifierÍ=ÍB¥mediaMªIdentifierÍ=ÍB¥mediaN§LiteralÍJÍY­@kit.MediaKit¯'@kit.MediaKit'K±ImportDeclarationÍ\Í‘L¯ImportSpecifierÍeÍvMªIdentifierÍeÍv±abilityAccessCtrlMªIdentifierÍeÍv±abilityAccessCtrlN§LiteralÍ~Í¯@kit.AbilityKit±'@kit.AbilityKit'K±ImportDeclarationÍ’ÍÂ‘L¯ImportSpecifierÍ›Í§MªIdentifierÍ›Í¡¦fileIoMªIdentifierÍ¥Í§¢fsN§LiteralÍ¯ÍÁ°@kit.CoreFileKit²'@kit.CoreFileKit'
